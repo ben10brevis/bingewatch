@@ -196,6 +196,19 @@ main,.nav,.footer{position:relative;z-index:2}
 .changelog ul{padding-left:20px;display:grid;gap:10px;color:var(--muted);font-size:.95rem}
 .changelog b{color:var(--ink)}
 
+/* TIPS & LOOPING GIF CARDS */
+.btn-sub{opacity:.82;font-weight:500;font-size:.88em;margin-left:2px}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.tip-card{display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
+.tip-card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.4)}
+.tip-card-wide{grid-column:1 / -1}
+.tip-media{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--glass-line);background:#05070e;aspect-ratio:9/16;max-height:380px;display:flex;align-items:center;justify-content:center}
+.tip-media.wide{aspect-ratio:16/9;max-height:360px}
+.tip-media img{width:100%;height:100%;object-fit:contain;display:block}
+.tip-badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid rgba(56,189,248,.45);color:#38bdf8;font-size:.72rem;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(8px)}
+.tip-card h3{font-size:1.06rem}
+.tip-card p{color:var(--muted);font-size:.92rem}
+
 /* SCREENSHOTS STRIP & LIGHTBOX */
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
 .strip img{height:400px;width:auto;border-radius:18px;border:1px solid var(--glass-line);scroll-snap-align:start;flex:none;cursor:zoom-in;transition:transform .22s,border-color .22s}

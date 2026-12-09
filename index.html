@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NavPlay – Customizable Android Streaming Hub &amp; Player</title>
-<meta name="description" content="Download NavPlay v1.1 (Beta) Universal APK — customizable Android streaming hub with four OTT UI themes (NavPlay, Netflix, Prime Video, JioHotstar), addons, plugins, profiles, and offline downloads.">
+<meta name="description" content="Download NavPlay v1.2 (Beta) Full or Lite Universal APK — customizable Android streaming hub with four OTT UI themes (NavPlay, Netflix, Prime Video, JioHotstar), addons, plugins, profiles, and fast in-app downloads.">
 <link rel="icon" type="image/png" href="assets/navplay-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,18 +20,19 @@
   <a class="brand" href="#home">
     <img class="brand-logo" src="assets/navplay-logo.png" alt="NavPlay logo">
     <span>NavPlay</span>
-    <span class="nav-beta">v1.1 Beta</span>
+    <span class="nav-beta" data-release-badge>v1.2 Beta</span>
   </a>
   <nav class="links" id="links">
     <a href="#home">Home</a>
     <a href="#themes">Themes</a>
     <a href="#features">Features</a>
+    <a href="#tips">Live Tips</a>
     <a href="#screenshots">Screenshots</a>
     <a href="#downloads">Downloads</a>
     <a href="#about">About</a>
   </nav>
   <div class="nav-actions">
-    <a class="btn primary nav-dl-btn" href="https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk" rel="noopener">
+    <a class="btn primary nav-dl-btn" data-dl-full href="https://github.com/ben10brevis/NavPlay/releases/download/v1.2/NavPlay-v1.2-beta-universal.apk" rel="noopener">
       <span>Download APK</span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -45,13 +46,16 @@
   <div class="hero-text">
     <div class="hero-pill">
       <span class="dot"></span>
-      <span>NavPlay v1.1 (Beta) • Universal Android APK • 194.4 MB</span>
+      <span data-hero-pill>NavPlay v1.2 (Beta) • Full (194.4 MB) &amp; Lite (44.0 MB)</span>
     </div>
     <h1>One player.<br><span class="grad-text">Four OTT experiences.</span></h1>
-    <p>NavPlay is a customizable Android streaming hub built around addons and plugins. Switch live between NavPlay Liquid Glass, Netflix, Prime Video, and JioHotstar — with profiles, Media3/MPV playback, and fast offline downloads.</p>
+    <p>NavPlay is a customizable Android streaming hub built around addons and plugins. Switch live between NavPlay Liquid Glass, Netflix, Prime Video, and JioHotstar — with profiles, Media3/MPV playback, and fast in-app downloads.</p>
     <div class="cta">
-      <a class="btn primary btn-lg" href="https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk" rel="noopener">
-        Download Universal APK
+      <a class="btn primary btn-lg" data-dl-full href="https://github.com/ben10brevis/NavPlay/releases/download/v1.2/NavPlay-v1.2-beta-universal.apk" rel="noopener">
+        Download Full APK <span class="btn-sub" data-dl-full-size>(194.4 MB)</span>
+      </a>
+      <a class="btn ghost btn-lg" data-dl-lite href="https://github.com/ben10brevis/NavPlay/releases/download/v1.2/NavPlay-Lite-v1.2-beta-universal.apk" rel="noopener">
+        Download Lite APK <span class="btn-sub" data-dl-lite-size>(44.0 MB)</span>
       </a>
       <a class="btn ghost" href="#downloads">Release Notes</a>
       <a class="btn ghost" href="https://github.com/ben10brevis/NavPlay" target="_blank" rel="noopener">GitHub</a>
@@ -160,13 +164,18 @@
 <section class="section">
   <div class="glass cta-banner reveal">
     <div>
-      <span class="tag">Latest Release • v1.1 (Beta)</span>
+      <span class="tag" data-release-tag>Latest Release • v1.2 (Beta)</span>
       <h2>Ready to try NavPlay on Android?</h2>
-      <p class="muted">Install the signed Universal APK in seconds — no separate ABI split needed.</p>
+      <p class="muted">Choose the Full Universal APK for every engine or the 44 MB Lite APK for fast, lightweight devices.</p>
     </div>
-    <a class="btn primary btn-lg" href="https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk" rel="noopener">
-      Download Universal APK (194.4 MB)
-    </a>
+    <div class="cta">
+      <a class="btn primary btn-lg" data-dl-full href="https://github.com/ben10brevis/NavPlay/releases/download/v1.2/NavPlay-v1.2-beta-universal.apk" rel="noopener">
+        Full APK <span class="btn-sub" data-dl-full-size>(194.4 MB)</span>
+      </a>
+      <a class="btn ghost btn-lg" data-dl-lite href="https://github.com/ben10brevis/NavPlay/releases/download/v1.2/NavPlay-Lite-v1.2-beta-universal.apk" rel="noopener">
+        Lite APK <span class="btn-sub" data-dl-lite-size>(44.0 MB)</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -184,6 +193,39 @@
   </div>
 </section>
 
+<!-- LIVE TIPS & APP PROGRESS (LOOPING GIFS) -->
+<section id="tips" class="section">
+  <h2 class="section-title">Live Tips &amp; App Progress</h2>
+  <p class="section-sub">Watch real NavPlay workflows in action — looping previews captured directly from the app.</p>
+  <div class="tips-grid">
+    <article class="glass tip-card reveal">
+      <div class="tip-media"><img src="assets/gifs/tip-home-browse.gif" alt="Home screen browsing and Continue Watching" loading="lazy"><span class="tip-badge">TIP 1 • BROWSE</span></div>
+      <h3>Pan-Indian &amp; Continue Watching</h3>
+      <p>Scroll hero highlights, jump right back into Continue Watching, and explore South Indian &amp; global rows.</p>
+    </article>
+    <article class="glass tip-card reveal">
+      <div class="tip-media"><img src="assets/gifs/tip-stream-resolve.gif" alt="Resolving streams from multiple addons" loading="lazy"><span class="tip-badge">TIP 2 • STREAMS</span></div>
+      <h3>Multi-Addon Source Picker</h3>
+      <p>Filter streams by addon, quality, and audio language before starting instant playback.</p>
+    </article>
+    <article class="glass tip-card reveal">
+      <div class="tip-media"><img src="assets/gifs/tip-fast-downloads.gif" alt="Fast in-app download progress and pause resume" loading="lazy"><span class="tip-badge">TIP 3 • DOWNLOADS</span></div>
+      <h3>Fast In-App Download Progress</h3>
+      <p>Choose your save folder, start 4x multi-connection downloads, watch live MB/s progress, and pause/resume anytime.</p>
+    </article>
+    <article class="glass tip-card reveal">
+      <div class="tip-media"><img src="assets/gifs/tip-themes-customize.gif" alt="Switching OTT themes and appearance settings" loading="lazy"><span class="tip-badge">TIP 4 • THEMES</span></div>
+      <h3>Instant Theme &amp; Accent Switch</h3>
+      <p>Switch live between NavPlay, Netflix, Prime Video, and Disney+ Hotstar, or customize AMOLED &amp; accent colors.</p>
+    </article>
+    <article class="glass tip-card tip-card-wide reveal">
+      <div class="tip-media wide"><img src="assets/gifs/tip-player-audio.gif" alt="Video player audio track switching" loading="lazy"><span class="tip-badge">TIP 5 • PLAYER</span></div>
+      <h3>Live Audio &amp; Subtitle Switching</h3>
+      <p>Switch Hindi, Tamil, Telugu, Malayalam, and Kannada audio tracks or subtitle styles mid-playback without restarting.</p>
+    </article>
+  </div>
+</section>
+
 <!-- SCREENSHOTS -->
 <section id="screenshots" class="section">
   <h2 class="section-title">Screenshots</h2>
@@ -191,12 +233,12 @@
   <div class="strip" tabindex="0" aria-label="Screenshot gallery">
     <img src="assets/screens/home.jpg" alt="NavPlay Home Screen" loading="lazy" onerror="this.remove()">
     <img src="assets/screens/themes.jpg" alt="Choose Your Experience — 4 OTT Themes" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/downloads.jpg" alt="Downloads Manager" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/profiles.jpg" alt="Profile Picker" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/continue.jpg" alt="Continue Watching" loading="lazy" onerror="this.remove()">
     <img src="assets/screens/details.jpg" alt="Movie Details" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/streams.jpg" alt="Multi-Addon Stream Sources" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/downloads.jpg" alt="Downloads Manager" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/continue.jpg" alt="Continue Watching" loading="lazy" onerror="this.remove()">
     <img src="assets/screens/settings.jpg" alt="Settings &amp; Themes" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/settings2.jpg" alt="Customization Settings" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/settings2.jpg" alt="Appearance &amp; Accent Settings" loading="lazy" onerror="this.remove()">
     <img class="wide" src="assets/screens/player.jpg" alt="Video Player Controls" loading="lazy" onerror="this.remove()">
     <img class="wide" src="assets/screens/audio.jpg" alt="Audio &amp; Subtitle Controls" loading="lazy" onerror="this.remove()">
   </div>
@@ -205,28 +247,30 @@
 <!-- DOWNLOADS -->
 <section id="downloads" class="section">
   <h2 class="section-title">Downloads</h2>
-  <p class="section-sub">Get the latest <b>Universal APK</b> — a single signed installer supporting all Android phones, tablets, and Android TVs (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86</code>, <code>x86_64</code>).</p>
+  <p class="section-sub">Download links auto-sync from <a class="inline" data-release-link href="https://github.com/ben10brevis/NavPlay/releases/tag/v1.2" target="_blank" rel="noopener">GitHub Releases</a> — pick <b>Full</b> (all engines) or <b>Lite</b> (~44 MB for low-end devices).</p>
+  <p class="muted small" id="releaseSyncStatus" aria-live="polite"></p>
   <div class="chips" id="chips" role="tablist"></div>
   <div class="dl-list" id="dlList" aria-live="polite">
     <p class="muted">Loading downloads…</p>
   </div>
 
   <div class="install-steps reveal">
-    <div class="glass step"><span>1</span><h4>Download APK</h4><p>Tap <b>Download APK</b> above to get <code>NavPlay-v1.1-beta-universal.apk</code>.</p></div>
+    <div class="glass step"><span>1</span><h4>Pick Full or Lite APK</h4><p>Tap <b>Download Full APK</b> or <b>Download Lite APK</b> above to get the latest signed <code>v1.2 Beta</code> installer.</p></div>
     <div class="glass step"><span>2</span><h4>Install on Android</h4><p>Open the APK and allow installation from your browser or file manager.</p></div>
     <div class="glass step"><span>3</span><h4>Pick a Theme &amp; Stream</h4><p>Choose your OTT theme in Settings → Themes and start watching.</p></div>
   </div>
 
   <div class="glass changelog reveal">
     <div class="changelog-head">
-      <h3>Release Notes — v1.1 (Beta)</h3>
-      <a class="inline" href="https://github.com/ben10brevis/NavPlay/releases/tag/v1.1" target="_blank" rel="noopener">View on GitHub Releases →</a>
+      <h3 data-release-heading>Release Notes — v1.2 (Beta)</h3>
+      <a class="inline" data-release-link href="https://github.com/ben10brevis/NavPlay/releases/tag/v1.2" target="_blank" rel="noopener">View on GitHub Releases →</a>
     </div>
     <ul>
-      <li><b>JioHotstar Theme Redesign:</b> Complete <code>#0F1014</code> dark palette, Hero Play Now / More Info CTAs, Movies &amp; TV Shows headers, pill Search filters, and blue-to-magenta Watch Now gradients.</li>
-      <li><b>Customization (Developer):</b> Customize nav bar style/height/radius, toggle Search/Downloads/Library tabs, UI density scale, card geometry, and OTT accent overrides.</li>
-      <li><b>CNCVerse Plugin Repo Support:</b> Fixed <code>.json</code> manifest URL normalization, added CNCVerse <code>pluginLists</code> parsing, structured error reporting, and safe <code>.cs3</code> unsupported badges.</li>
-      <li><b>Download Reliability Fixes:</b> Removed redundant probe requests, fixed single-connection <code>.part</code> pre-allocation, added parallel call cancellation, fallback <code>User-Agent</code>, and API &lt; 34 WorkManager restore.</li>
+      <li><b>Fast In-App Downloads Fixed:</b> Transfers launch immediately in-process on <code>Dispatchers.IO</code> with 350ms real-time progress/speed updates, reliable pause/resume, Android 14+ foreground service safety, and runtime storage permission prompts.</li>
+      <li><b>Home Header &amp; Swipeable Profile Pill:</b> Startup-style NavPlay logo + wordmark on top-left and translucent depth profile pill on top-right — swipe up or down to switch profiles instantly.</li>
+      <li><b>Dynamic Island Nav Bar &amp; Dev Customization:</b> Added bar width, top/bottom position, shape presets, and Dynamic Island split-on-scroll (splits main tabs + Profile round island when scrolling up; merges into one pill when scrolling down).</li>
+      <li><b>Poster Depth Effects &amp; Moving Transitions:</b> Added 3D poster elevation shadow + specular rim lighting and smooth spring placement transitions in Home rows.</li>
+      <li><b>NavPlay Lite Universal APK (44.0 MB):</b> Lightweight release build keeping Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, in-app downloads, profiles, and all 4 OTT themes.</li>
     </ul>
   </div>
 
