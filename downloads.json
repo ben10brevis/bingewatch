@@ -1,0 +1,9 @@
+{
+  "downloads": [
+    { "name": "NavPlay V8",        "group": "V8",        "version": "1.0.0", "size": "", "link": "https://example.com/NavPlay-v8.apk" },
+    { "name": "NavPlay V7",        "group": "V7",        "version": "1.0.0", "size": "", "link": "https://example.com/NavPlay-v7.apk" },
+    { "name": "NavPlay X64 V8",    "group": "X64",       "version": "1.0.0", "size": "", "link": "https://example.com/NavPlay-x64-v8.apk" },
+    { "name": "NavPlay X64 V7",    "group": "X64",       "version": "1.0.0", "size": "", "link": "https://example.com/NavPlay-x64-v7.apk" },
+    { "name": "NavPlay Universal", "group": "Universal", "version": "1.0.0", "size": "", "link": "https://example.com/NavPlay-universal.apk" }
+  ]
+}
