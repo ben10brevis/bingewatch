@@ -3,22 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NavPlay – Android video player with addons</title>
-<meta name="description" content="NavPlay is an Android video player with profiles, addon sources, downloads, themes and a full-featured player.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c8cff'/%3E%3Cpath d='M12 8l12 8-12 8z' fill='%230a0c1a'/%3E%3C/svg%3E">
+<title>NavPlay – Customizable Android Streaming Hub &amp; Player</title>
+<meta name="description" content="NavPlay is a customizable Android streaming hub and video player with four OTT UI themes (NavPlay, Netflix, Prime Video, JioHotstar), addon &amp; plugin support, profiles, and offline downloads.">
+<link rel="icon" type="image/png" href="assets/navplay-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#home"><span class="brand-mark"></span>NavPlay</a>
+  <a class="brand" href="#home">
+    <img class="brand-logo" src="assets/navplay-logo.png" alt="NavPlay logo">
+    <span>NavPlay</span>
+    <span class="nav-beta">v1.1 Beta</span>
+  </a>
   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   <nav class="links" id="links">
     <a href="#home">Home</a>
-    <a href="#explore">Explore</a>
+    <a href="#themes">Themes</a>
+    <a href="#features">Features</a>
+    <a href="#screenshots">Screenshots</a>
     <a href="#downloads">Downloads</a>
     <a href="#about">About</a>
   </nav>
@@ -26,14 +32,25 @@
 
 <main>
 
-<!-- HOME -->
+<!-- HERO -->
 <section id="home" class="hero">
   <div class="hero-text">
-    <h1>Your player.<br>Your addons.</h1>
-    <p>NavPlay is an Android video player built around addons. Pick a profile, browse what your addons offer, choose a source and play, with the audio, subtitle and download controls you'd expect.</p>
+    <div class="hero-pill">
+      <span class="dot"></span>
+      <span>NavPlay v1.1 (Beta) • Universal Android APK</span>
+    </div>
+    <h1>One player.<br><span class="grad-text">Four OTT experiences.</span></h1>
+    <p>NavPlay is a customizable Android streaming hub built around addons and plugins. Switch instantly between NavPlay Liquid Glass, Netflix, Prime Video, and JioHotstar interfaces — complete with profiles, Media3/MPV playback, and fast offline downloads.</p>
     <div class="cta">
-      <a class="btn primary" href="#downloads">Download for Android</a>
-      <a class="btn ghost" href="https://github.com/ben10brevis/NavPlay" rel="noopener">GitHub</a>
+      <a class="btn primary" href="https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk" rel="noopener">Download APK (v1.1 Beta)</a>
+      <a class="btn ghost" href="#screenshots">Screenshots</a>
+      <a class="btn ghost" href="https://github.com/ben10brevis/NavPlay" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>4</strong><span>OTT Themes</span></div>
+      <div class="stat"><strong>Media3 + MPV</strong><span>Dual Playback</span></div>
+      <div class="stat"><strong>Offline</strong><span>Download Manager</span></div>
+      <div class="stat"><strong>GPL-3.0</strong><span>Open Source</span></div>
     </div>
   </div>
   <div class="hero-phone">
@@ -41,14 +58,42 @@
   </div>
 </section>
 
-<!-- Slides: each one slides in from the side while you scroll -->
-<section class="slides" aria-label="Highlights">
+<!-- OTT THEMES -->
+<section id="themes" class="section">
+  <h2 class="section-title">Four Streaming Experiences</h2>
+  <p class="section-sub">Switch the entire app's layout, hero, navigation, details, search, and player overlays live from Settings → Themes without restarting.</p>
+  <div class="themes-grid">
+    <article class="glass theme-card reveal" data-theme="navplay">
+      <div class="theme-swatch sw-navplay"><span>NAVPLAY</span></div>
+      <h3>Default — NavPlay</h3>
+      <p>Original Liquid Glass interface with AMOLED Black contrast, translucent surfaces, and Electric Violet &amp; Cyan accents.</p>
+    </article>
+    <article class="glass theme-card reveal" data-theme="netflix">
+      <div class="theme-swatch sw-netflix"><span>NETFLIX</span></div>
+      <h3>Netflix</h3>
+      <p>Obsidian black and deep charcoal surfaces with bold crimson accents, cinematic hero overlays, and My List rows.</p>
+    </article>
+    <article class="glass theme-card reveal" data-theme="prime">
+      <div class="theme-swatch sw-prime"><span>prime video</span></div>
+      <h3>Prime Video</h3>
+      <p>Deep navy surfaces with Prime Blue highlights, landscape featured cards, and clean metadata hierarchy.</p>
+    </article>
+    <article class="glass theme-card reveal" data-theme="hotstar">
+      <div class="theme-swatch sw-hotstar"><span>JioHotstar</span></div>
+      <h3>JioHotstar</h3>
+      <p>Obsidian <code>#0F1014</code> dark canvas, Play Now / More Info hero controls, and blue-to-magenta Watch Now gradients.</p>
+    </article>
+  </div>
+</section>
+
+<!-- FEATURE HIGHLIGHTS SLIDES -->
+<section id="features" class="slides" aria-label="Highlights">
 
   <article class="slide" data-from="left">
     <div class="phone"><div class="shot" data-label="assets/screens/profiles.jpg"><img src="assets/screens/profiles.jpg" alt="Who's watching profile picker" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
       <h2>A profile for everyone</h2>
-      <p>Each person gets their own profile, with their own watch history and settings. Switch profiles from the start screen or from Settings.</p>
+      <p>Each person gets their own profile, watch history, addons, and appearance settings synced across devices.</p>
     </div>
   </article>
 
@@ -56,7 +101,7 @@
     <div class="phone"><div class="shot" data-label="assets/screens/continue.jpg"><img src="assets/screens/continue.jpg" alt="Continue Watching row and category rows" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
       <h2>Pick up where you left off</h2>
-      <p>Continue Watching shows how much is left. Below it, rows of titles from your addons, a featured carousel on top, and Home, Search, Downloads, Library and Profile one tap away.</p>
+      <p>Continue Watching tracks exact progress across episodes and movies, alongside your configured Pan-Indian and global catalog rows.</p>
     </div>
   </article>
 
@@ -64,7 +109,7 @@
     <div class="phone"><div class="shot" data-label="assets/screens/details.jpg"><img src="assets/screens/details.jpg" alt="Title details with rating, director, synopsis and cast" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
       <h2>Details before you press play</h2>
-      <p>Rating, runtime, director, writer, synopsis and cast on one page. Press Play, and NavPlay lists the sources your addons found, grouped by addon, so you choose what to watch.</p>
+      <p>Ratings, runtime, cast, trailers, seasons, and grouped addon/plugin streams in one place — plus instant Watch Now and Download actions.</p>
     </div>
   </article>
 
@@ -72,7 +117,7 @@
     <div class="phone land"><div class="shot" data-label="assets/screens/audio.jpg"><img src="assets/screens/audio.jpg" alt="Player with audio track list and audio delay control" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
       <h2>A player with real controls</h2>
-      <p>Switch audio tracks, fix out-of-sync audio with the audio delay control, change source mid-playback, lock the screen, and swipe for brightness and volume.</p>
+      <p>Media3/ExoPlayer and MPVKit with libass subtitles, audio track &amp; delay controls, brightness/volume gestures, and screen lock.</p>
     </div>
   </article>
 
@@ -80,75 +125,102 @@
     <div class="phone"><div class="shot" data-label="assets/screens/downloads.jpg"><img src="assets/screens/downloads.jpg" alt="Downloads screen with progress, speed and time left" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
       <h2>Download to watch offline</h2>
-      <p>See progress, speed and time left for every active download. Pause and resume any time.</p>
+      <p>Dedicated Downloads manager right in the navigation bar with multi-connection speed, pause/resume, save folder settings, and external downloader redirect.</p>
     </div>
   </article>
 
   <article class="slide flip" data-from="right">
-    <div class="phone"><div class="shot" data-label="assets/screens/settings.jpg"><img src="assets/screens/settings.jpg" alt="Settings with themes, layout and watch party" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/settings.jpg"><img src="assets/screens/settings.jpg" alt="Settings with themes, layout and developer customization" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
-      <h2>Make it yours</h2>
-      <p>Choose a NavPlay, Netflix, Prime Video or Disney+ Hotstar style theme, change the app icon and language, and adjust the layout of home, cards, details and streams.</p>
+      <h2>Customization (Developer)</h2>
+      <p>Fine-tune navigation bar style, tab visibility, UI density, card radius, animations, typography, and OTT accent overrides in real time.</p>
     </div>
   </article>
 
 </section>
 
-<!-- EXPLORE -->
-<section id="explore" class="section">
-  <h2 class="section-title">Explore NavPlay</h2>
-  <p class="section-sub">What's inside the app.</p>
+<!-- EXPLORE GRID -->
+<section class="section">
+  <h2 class="section-title">Built for Power Users</h2>
+  <p class="section-sub">Everything included in NavPlay out of the box.</p>
   <div class="grid">
-    <div class="glass reveal"><h3>Addon support</h3><p>Manage addons and discovery sources under Content &amp; Discovery. Titles and streams come from the addons you install.</p></div>
-    <div class="glass reveal"><h3>Profiles</h3><p>Multiple profiles with avatars, plus account and sync status in Settings.</p></div>
-    <div class="glass reveal"><h3>Source picker</h3><p>Streams are grouped by addon, with filter chips and a refresh button to search again.</p></div>
-    <div class="glass reveal"><h3>Audio tracks and delay</h3><p>Choose between audio languages in the file and nudge audio timing with the +/- delay control.</p></div>
-    <div class="glass reveal"><h3>Gestures and lock</h3><p>Swipe for brightness and volume, tap the lock to prevent accidental touches, rotate the screen from the player.</p></div>
-    <div class="glass reveal"><h3>Playback controls</h3><p>Skip back and forward, subtitles, playback speed and aspect ratio from the control bar. Auto-play and subtitle options live in Playback settings.</p></div>
-    <div class="glass reveal"><h3>Watch party</h3><p>Join friends with a party code.</p></div>
-    <div class="glass reveal"><h3>Downloads and storage</h3><p>Pause and resume downloads, and set the save folder and download speed.</p></div>
-    <div class="glass reveal"><h3>Themes and layout</h3><p>NavPlay, Netflix, Prime Video and Disney+ Hotstar themes, a changeable app icon, language options and layout controls.</p></div>
+    <div class="glass reveal"><h3>Addon &amp; Plugin Ecosystem</h3><p>Stremio-compatible addons, QuickJS/WASM plugins, and external repository manifest support including CNCVerse metadata inspection.</p></div>
+    <div class="glass reveal"><h3>Customization (Developer)</h3><p>Control nav bar height, corner radius, tab buttons, global UI density, card borders, and performance mode without touching code.</p></div>
+    <div class="glass reveal"><h3>Cloud Profiles &amp; Sync</h3><p>Sync profiles, watch progress, addons, and plugins across installs via Supabase cloud backup.</p></div>
+    <div class="glass reveal"><h3>Dual Playback Engines</h3><p>Switch seamlessly between Media3/ExoPlayer and MPVKit with full ASS/SSA subtitle rendering and audio sync.</p></div>
+    <div class="glass reveal"><h3>Offline Downloads</h3><p>Background WorkManager/JobScheduler transfers with pause/resume, retry, storage location choice, and local offline playback.</p></div>
+    <div class="glass reveal"><h3>Integrations</h3><p>Connect Trakt, Simkl, MDBList, TMDB, Debrid services, Plex, Jellyfin, Emby, and Watch Party.</p></div>
   </div>
+</section>
 
-  <h3 class="strip-title">Screenshots</h3>
+<!-- SCREENSHOTS -->
+<section id="screenshots" class="section">
+  <h2 class="section-title">Screenshots</h2>
+  <p class="section-sub">Click any screenshot to view it full-size.</p>
   <div class="strip" tabindex="0" aria-label="Screenshot gallery">
-    <img src="assets/screens/profiles.jpg" alt="Profiles" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/home.jpg" alt="Home" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/details.jpg" alt="Details" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/downloads.jpg" alt="Downloads" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/settings.jpg" alt="Settings" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/settings2.jpg" alt="More settings" loading="lazy" onerror="this.remove()">
-    <img class="wide" src="assets/screens/player.jpg" alt="Player" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/home.jpg" alt="NavPlay Home Screen" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/profiles.jpg" alt="Profile Picker" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/continue.jpg" alt="Continue Watching" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/details.jpg" alt="Movie Details" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/downloads.jpg" alt="Downloads Manager" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/settings.jpg" alt="Settings & Themes" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/settings2.jpg" alt="Customization Settings" loading="lazy" onerror="this.remove()">
+    <img class="wide" src="assets/screens/player.jpg" alt="Video Player Controls" loading="lazy" onerror="this.remove()">
+    <img class="wide" src="assets/screens/audio.jpg" alt="Audio & Subtitle Controls" loading="lazy" onerror="this.remove()">
   </div>
 </section>
 
 <!-- DOWNLOADS -->
 <section id="downloads" class="section">
   <h2 class="section-title">Downloads</h2>
-  <p class="section-sub">Not sure which one? Most phones from the last few years need <b>V8</b>. Older phones need <b>V7</b>. <b>Universal</b> works on all of them, but the file is bigger. Choose <b>X64</b> for x86_64 devices such as emulators and Chromebooks.</p>
+  <p class="section-sub">Get the latest <b>Universal APK</b> — a single signed installer supporting all Android phones, tablets, and Android TVs (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86</code>, <code>x86_64</code>).</p>
   <div class="chips" id="chips" role="tablist"></div>
   <div class="dl-list" id="dlList" aria-live="polite">
     <p class="muted">Loading downloads…</p>
   </div>
-  <p class="muted small">Source code and releases: <a class="inline" href="https://github.com/ben10brevis/NavPlay" rel="noopener">github.com/ben10brevis/NavPlay</a></p>
+
+  <div class="glass changelog reveal">
+    <div class="changelog-head">
+      <h3>Release Notes — v1.1 (Beta)</h3>
+      <a class="inline" href="https://github.com/ben10brevis/NavPlay/releases/tag/v1.1" target="_blank" rel="noopener">View on GitHub Releases →</a>
+    </div>
+    <ul>
+      <li><b>JioHotstar Theme Redesign:</b> Complete <code>#0F1014</code> dark palette, Hero Play Now / More Info CTAs, Movies &amp; TV Shows headers, pill Search filters, and blue-to-magenta Watch Now gradients.</li>
+      <li><b>Customization (Developer):</b> Customize nav bar style/height/radius, toggle Search/Downloads/Library tabs, UI density scale, card geometry, and OTT accent overrides.</li>
+      <li><b>CNCVerse Plugin Repo Support:</b> Fixed <code>.json</code> manifest URL normalization, added CNCVerse <code>pluginLists</code> parsing, structured error reporting, and safe <code>.cs3</code> unsupported badges.</li>
+      <li><b>Download Reliability Fixes:</b> Removed redundant probe requests, fixed single-connection <code>.part</code> pre-allocation, added parallel call cancellation, fallback <code>User-Agent</code>, and API &lt; 34 WorkManager restore.</li>
+    </ul>
+  </div>
+
+  <p class="muted small">Source code and all releases: <a class="inline" href="https://github.com/ben10brevis/NavPlay" target="_blank" rel="noopener">github.com/ben10brevis/NavPlay</a></p>
 </section>
 
 <!-- ABOUT -->
 <section id="about" class="section about">
-  <h2 class="section-title">About</h2>
+  <h2 class="section-title">About NavPlay</h2>
   <div class="glass about-card reveal">
-    <p>NavPlay is an Android video player built around addons. The app handles profiles, browsing, playback and downloads. Addons supply the titles and sources.</p>
-    <p><b>NavPlay does not host, provide or distribute any content.</b> Everything you see comes from addons you choose to install, and you are responsible for what you add and watch.</p>
-    <p>NavPlay is part of the Navvora family of apps.</p>
+    <p>NavPlay is an open-source Kotlin Multiplatform &amp; Compose Multiplatform streaming hub and video player built around user-installed addons and plugins.</p>
+    <p><b>Disclaimer:</b> NavPlay does not host, provide, or distribute any media content. All metadata and streams come solely from third-party addons or servers configured by the user.</p>
+    <p>Licensed under the <a class="inline" href="https://github.com/ben10brevis/NavPlay/blob/main/LICENSE" target="_blank" rel="noopener">GNU General Public License v3.0 (GPL-3.0)</a>.</p>
   </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  <span>© <span id="year"></span> NavPlay</span>
-  <a class="inline" href="https://github.com/ben10brevis/NavPlay" rel="noopener">GitHub</a>
+  <span>© <span id="year"></span> NavPlay • Built by <a class="inline" href="https://github.com/ben10brevis" target="_blank" rel="noopener">ben10brevis</a></span>
+  <div class="footer-links">
+    <a class="inline" href="https://github.com/ben10brevis/NavPlay/releases" target="_blank" rel="noopener">Releases</a>
+    <a class="inline" href="https://github.com/ben10brevis/NavPlay" target="_blank" rel="noopener">GitHub</a>
+  </div>
 </footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Screenshot preview">
+  <button class="lb-close" id="lbClose" aria-label="Close preview">✕</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCaption"></p>
+</div>
 
 <script src="script.js"></script>
 </body>

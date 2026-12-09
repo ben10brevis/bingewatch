@@ -1,5 +1,15 @@
 {
+  "latestVersion": "v1.1 (Beta)",
+  "releaseUrl": "https://github.com/ben10brevis/NavPlay/releases/tag/v1.1",
   "downloads": [
-    { "name": "NavPlay Universal", "group": "Universal", "version": "1.0.0", "size": "200mb", "link": "https://github.com/ben10brevis/NavPlay/releases/download/beta/NavPlay-v1.0-Universal.apk" }
+    {
+      "name": "NavPlay Universal APK",
+      "group": "Universal",
+      "version": "v1.1 (Beta)",
+      "size": "194.4 MB",
+      "arch": "arm64-v8a • armeabi-v7a • x86 • x86_64",
+      "notes": "Recommended single APK for all Android phones, tablets, and Android TV devices.",
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk"
+    }
   ]
 }
