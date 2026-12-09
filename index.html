@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NavPlay – Video player with addons</title>
-<meta name="description" content="NavPlay is an Android video player you extend with addons.">
+<title>NavPlay – Android video player with addons</title>
+<meta name="description" content="NavPlay is an Android video player with profiles, addon sources, downloads, themes and a full-featured player.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c8cff'/%3E%3Cpath d='M12 8l12 8-12 8z' fill='%230a0c1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
@@ -28,74 +29,116 @@
 <!-- HOME -->
 <section id="home" class="hero">
   <div class="hero-text">
-    <h1>Play anything.<br>Add what's missing.</h1>
-    <p>NavPlay is a video player for Android that grows with addons. Install the player once, then plug in the features you want.</p>
+    <h1>Your player.<br>Your addons.</h1>
+    <p>NavPlay is an Android video player built around addons. Pick a profile, browse what your addons offer, choose a source and play, with the audio, subtitle and download controls you'd expect.</p>
     <div class="cta">
-      <a class="btn primary" href="#downloads">Download</a>
-      <a class="btn ghost" href="#explore">See what it does</a>
+      <a class="btn primary" href="#downloads">Download for Android</a>
+      <a class="btn ghost" href="https://github.com/ben10brevis/NavPlay" rel="noopener">GitHub</a>
     </div>
   </div>
   <div class="hero-phone">
-    <div class="phone"><div class="shot" data-label="assets/screens/hero.jpg"><img src="assets/screens/hero.jpg" alt="NavPlay home screen" onerror="this.remove()"></div></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/home.jpg"><img src="assets/screens/home.jpg" alt="NavPlay home screen with featured titles and rows" onerror="this.remove()"></div></div>
   </div>
 </section>
 
 <!-- Slides: each one slides in from the side while you scroll -->
 <section class="slides" aria-label="Highlights">
+
   <article class="slide" data-from="left">
-    <div class="phone"><div class="shot" data-label="assets/screens/player.jpg"><img src="assets/screens/player.jpg" alt="NavPlay player" onerror="this.remove()"></div></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/profiles.jpg"><img src="assets/screens/profiles.jpg" alt="Who's watching profile picker" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
-      <h2>A player that stays out of the way</h2>
-      <p>Open a video and watch. Controls show when you need them and hide when you don't.</p>
+      <h2>A profile for everyone</h2>
+      <p>Each person gets their own profile, with their own watch history and settings. Switch profiles from the start screen or from Settings.</p>
     </div>
   </article>
 
   <article class="slide flip" data-from="right">
-    <div class="phone"><div class="shot" data-label="assets/screens/addons.jpg"><img src="assets/screens/addons.jpg" alt="NavPlay addons" onerror="this.remove()"></div></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/continue.jpg"><img src="assets/screens/continue.jpg" alt="Continue Watching row and category rows" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
-      <h2>Addons add the features</h2>
-      <p>Install an addon and its content and tools show up inside the app. Remove it any time.</p>
+      <h2>Pick up where you left off</h2>
+      <p>Continue Watching shows how much is left. Below it, rows of titles from your addons, a featured carousel on top, and Home, Search, Downloads, Library and Profile one tap away.</p>
     </div>
   </article>
 
   <article class="slide" data-from="left">
-    <div class="phone"><div class="shot" data-label="assets/screens/browse.jpg"><img src="assets/screens/browse.jpg" alt="NavPlay browse" onerror="this.remove()"></div></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/details.jpg"><img src="assets/screens/details.jpg" alt="Title details with rating, director, synopsis and cast" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
-      <h2>Find something to play</h2>
-      <p>Browse what your addons offer and start playing in one tap.</p>
+      <h2>Details before you press play</h2>
+      <p>Rating, runtime, director, writer, synopsis and cast on one page. Press Play, and NavPlay lists the sources your addons found, grouped by addon, so you choose what to watch.</p>
     </div>
   </article>
+
+  <article class="slide land flip" data-from="right">
+    <div class="phone land"><div class="shot" data-label="assets/screens/audio.jpg"><img src="assets/screens/audio.jpg" alt="Player with audio track list and audio delay control" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="slide-text">
+      <h2>A player with real controls</h2>
+      <p>Switch audio tracks, fix out-of-sync audio with the audio delay control, change source mid-playback, lock the screen, and swipe for brightness and volume.</p>
+    </div>
+  </article>
+
+  <article class="slide" data-from="left">
+    <div class="phone"><div class="shot" data-label="assets/screens/downloads.jpg"><img src="assets/screens/downloads.jpg" alt="Downloads screen with progress, speed and time left" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="slide-text">
+      <h2>Download to watch offline</h2>
+      <p>See progress, speed and time left for every active download. Pause and resume any time.</p>
+    </div>
+  </article>
+
+  <article class="slide flip" data-from="right">
+    <div class="phone"><div class="shot" data-label="assets/screens/settings.jpg"><img src="assets/screens/settings.jpg" alt="Settings with themes, layout and watch party" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="slide-text">
+      <h2>Make it yours</h2>
+      <p>Choose a NavPlay, Netflix, Prime Video or Disney+ Hotstar style theme, change the app icon and language, and adjust the layout of home, cards, details and streams.</p>
+    </div>
+  </article>
+
 </section>
 
 <!-- EXPLORE -->
 <section id="explore" class="section">
   <h2 class="section-title">Explore NavPlay</h2>
-  <p class="section-sub">Everything below is a placeholder. Replace it with the real features from your app.</p>
+  <p class="section-sub">What's inside the app.</p>
   <div class="grid">
-    <div class="glass reveal"><h3>Addon support</h3><p>Extend the player with addons instead of waiting for app updates.</p></div>
-    <div class="glass reveal"><h3>Smooth playback</h3><p>Plays common video formats with hardware decoding where the phone supports it.</p></div>
-    <div class="glass reveal"><h3>Gesture controls</h3><p>Swipe to change volume, brightness and seek.</p></div>
-    <div class="glass reveal"><h3>Subtitles</h3><p>Load and style subtitles to be readable on any video.</p></div>
-    <div class="glass reveal"><h3>Picture-in-picture</h3><p>Keep watching while you use other apps.</p></div>
-    <div class="glass reveal"><h3>Made for every phone</h3><p>Builds for ARM V8, ARM V7, x64 and a universal APK.</p></div>
+    <div class="glass reveal"><h3>Addon support</h3><p>Manage addons and discovery sources under Content &amp; Discovery. Titles and streams come from the addons you install.</p></div>
+    <div class="glass reveal"><h3>Profiles</h3><p>Multiple profiles with avatars, plus account and sync status in Settings.</p></div>
+    <div class="glass reveal"><h3>Source picker</h3><p>Streams are grouped by addon, with filter chips and a refresh button to search again.</p></div>
+    <div class="glass reveal"><h3>Audio tracks and delay</h3><p>Choose between audio languages in the file and nudge audio timing with the +/- delay control.</p></div>
+    <div class="glass reveal"><h3>Gestures and lock</h3><p>Swipe for brightness and volume, tap the lock to prevent accidental touches, rotate the screen from the player.</p></div>
+    <div class="glass reveal"><h3>Playback controls</h3><p>Skip back and forward, subtitles, playback speed and aspect ratio from the control bar. Auto-play and subtitle options live in Playback settings.</p></div>
+    <div class="glass reveal"><h3>Watch party</h3><p>Join friends with a party code.</p></div>
+    <div class="glass reveal"><h3>Downloads and storage</h3><p>Pause and resume downloads, and set the save folder and download speed.</p></div>
+    <div class="glass reveal"><h3>Themes and layout</h3><p>NavPlay, Netflix, Prime Video and Disney+ Hotstar themes, a changeable app icon, language options and layout controls.</p></div>
+  </div>
+
+  <h3 class="strip-title">Screenshots</h3>
+  <div class="strip" tabindex="0" aria-label="Screenshot gallery">
+    <img src="assets/screens/profiles.jpg" alt="Profiles" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/home.jpg" alt="Home" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/details.jpg" alt="Details" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/downloads.jpg" alt="Downloads" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/settings.jpg" alt="Settings" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/settings2.jpg" alt="More settings" loading="lazy" onerror="this.remove()">
+    <img class="wide" src="assets/screens/player.jpg" alt="Player" loading="lazy" onerror="this.remove()">
   </div>
 </section>
 
 <!-- DOWNLOADS -->
 <section id="downloads" class="section">
   <h2 class="section-title">Downloads</h2>
-  <p class="section-sub">Not sure which one? Most phones from the last few years need <b>V8</b>. Older phones need <b>V7</b>. <b>Universal</b> works on all of them, but the file is bigger.</p>
+  <p class="section-sub">Not sure which one? Most phones from the last few years need <b>V8</b>. Older phones need <b>V7</b>. <b>Universal</b> works on all of them, but the file is bigger. Choose <b>X64</b> for x86_64 devices such as emulators and Chromebooks.</p>
   <div class="chips" id="chips" role="tablist"></div>
   <div class="dl-list" id="dlList" aria-live="polite">
     <p class="muted">Loading downloads…</p>
   </div>
+  <p class="muted small">Source code and releases: <a class="inline" href="https://github.com/ben10brevis/NavPlay" rel="noopener">github.com/ben10brevis/NavPlay</a></p>
 </section>
 
 <!-- ABOUT -->
 <section id="about" class="section about">
   <h2 class="section-title">About</h2>
   <div class="glass about-card reveal">
-    <p>NavPlay is a video player for Android with addon support. The player handles playback, and addons bring in everything else.</p>
+    <p>NavPlay is an Android video player built around addons. The app handles profiles, browsing, playback and downloads. Addons supply the titles and sources.</p>
+    <p><b>NavPlay does not host, provide or distribute any content.</b> Everything you see comes from addons you choose to install, and you are responsible for what you add and watch.</p>
     <p>NavPlay is part of the Navvora family of apps.</p>
   </div>
 </section>
@@ -104,7 +147,7 @@
 
 <footer class="footer">
   <span>© <span id="year"></span> NavPlay</span>
-  <span class="muted">Install APKs only from this page.</span>
+  <a class="inline" href="https://github.com/ben10brevis/NavPlay" rel="noopener">GitHub</a>
 </footer>
 
 <script src="script.js"></script>
