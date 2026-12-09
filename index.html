@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NavPlay – Customizable Android Streaming Hub &amp; Player</title>
-<meta name="description" content="NavPlay is a customizable Android streaming hub and video player with four OTT UI themes (NavPlay, Netflix, Prime Video, JioHotstar), addon &amp; plugin support, profiles, and offline downloads.">
+<meta name="description" content="Download NavPlay v1.1 (Beta) Universal APK — customizable Android streaming hub with four OTT UI themes (NavPlay, Netflix, Prime Video, JioHotstar), addons, plugins, profiles, and offline downloads.">
 <link rel="icon" type="image/png" href="assets/navplay-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +13,15 @@
 </head>
 <body>
 
+<div class="pointer-glow" id="pointerGlow" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <header class="nav" id="nav">
   <a class="brand" href="#home">
     <img class="brand-logo" src="assets/navplay-logo.png" alt="NavPlay logo">
     <span>NavPlay</span>
     <span class="nav-beta">v1.1 Beta</span>
   </a>
-  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   <nav class="links" id="links">
     <a href="#home">Home</a>
     <a href="#themes">Themes</a>
@@ -28,6 +30,12 @@
     <a href="#downloads">Downloads</a>
     <a href="#about">About</a>
   </nav>
+  <div class="nav-actions">
+    <a class="btn primary nav-dl-btn" href="https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk" rel="noopener">
+      <span>Download APK</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
 </header>
 
 <main>
@@ -37,31 +45,35 @@
   <div class="hero-text">
     <div class="hero-pill">
       <span class="dot"></span>
-      <span>NavPlay v1.1 (Beta) • Universal Android APK</span>
+      <span>NavPlay v1.1 (Beta) • Universal Android APK • 194.4 MB</span>
     </div>
     <h1>One player.<br><span class="grad-text">Four OTT experiences.</span></h1>
-    <p>NavPlay is a customizable Android streaming hub built around addons and plugins. Switch instantly between NavPlay Liquid Glass, Netflix, Prime Video, and JioHotstar interfaces — complete with profiles, Media3/MPV playback, and fast offline downloads.</p>
+    <p>NavPlay is a customizable Android streaming hub built around addons and plugins. Switch live between NavPlay Liquid Glass, Netflix, Prime Video, and JioHotstar — with profiles, Media3/MPV playback, and fast offline downloads.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk" rel="noopener">Download APK (v1.1 Beta)</a>
-      <a class="btn ghost" href="#screenshots">Screenshots</a>
+      <a class="btn primary btn-lg" href="https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk" rel="noopener">
+        Download Universal APK
+      </a>
+      <a class="btn ghost" href="#downloads">Release Notes</a>
       <a class="btn ghost" href="https://github.com/ben10brevis/NavPlay" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <p class="hero-meta">Supports Android phones, tablets &amp; Android TV (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86</code>, <code>x86_64</code>)</p>
     <div class="hero-stats">
-      <div class="stat"><strong>4</strong><span>OTT Themes</span></div>
+      <div class="stat"><strong>4+</strong><span>OTT Themes</span></div>
       <div class="stat"><strong>Media3 + MPV</strong><span>Dual Playback</span></div>
       <div class="stat"><strong>Offline</strong><span>Download Manager</span></div>
       <div class="stat"><strong>GPL-3.0</strong><span>Open Source</span></div>
     </div>
   </div>
   <div class="hero-phone">
-    <div class="phone"><div class="shot" data-label="assets/screens/home.jpg"><img src="assets/screens/home.jpg" alt="NavPlay home screen with featured titles and rows" onerror="this.remove()"></div></div>
+    <div class="phone-halo" aria-hidden="true"></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/home.jpg"><img src="assets/screens/home.jpg" alt="NavPlay home screen with Pan-Indian hits and floating glass navigation" onerror="this.remove()"></div></div>
   </div>
 </section>
 
 <!-- OTT THEMES -->
 <section id="themes" class="section">
   <h2 class="section-title">Four Streaming Experiences</h2>
-  <p class="section-sub">Switch the entire app's layout, hero, navigation, details, search, and player overlays live from Settings → Themes without restarting.</p>
+  <p class="section-sub">Transform the entire app's layout, hero, navigation, details, search, and player overlays live from Settings → Themes without restarting — and <b>much more can be added</b>.</p>
   <div class="themes-grid">
     <article class="glass theme-card reveal" data-theme="navplay">
       <div class="theme-swatch sw-navplay"><span>NAVPLAY</span></div>
@@ -83,6 +95,11 @@
       <h3>JioHotstar</h3>
       <p>Obsidian <code>#0F1014</code> dark canvas, Play Now / More Info hero controls, and blue-to-magenta Watch Now gradients.</p>
     </article>
+    <article class="glass theme-card theme-more reveal">
+      <div class="theme-swatch sw-more"><span>+ CUSTOM</span></div>
+      <h3>Much more can be added</h3>
+      <p>Use <b>Customization (Developer)</b> &amp; Appearance Studio to craft custom palettes, nav bar styles, card geometry, and JSON theme presets.</p>
+    </article>
   </div>
 </section>
 
@@ -90,18 +107,18 @@
 <section id="features" class="slides" aria-label="Highlights">
 
   <article class="slide" data-from="left">
-    <div class="phone"><div class="shot" data-label="assets/screens/profiles.jpg"><img src="assets/screens/profiles.jpg" alt="Who's watching profile picker" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/themes.jpg"><img src="assets/screens/themes.jpg" alt="NavPlay Choose Your Experience theme selector" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
-      <h2>A profile for everyone</h2>
-      <p>Each person gets their own profile, watch history, addons, and appearance settings synced across devices.</p>
+      <h2>Switch themes in one tap</h2>
+      <p>Choose between Default NavPlay, Netflix, Prime Video, and JioHotstar — or fine-tune every detail in Customization (Developer).</p>
     </div>
   </article>
 
   <article class="slide flip" data-from="right">
-    <div class="phone"><div class="shot" data-label="assets/screens/continue.jpg"><img src="assets/screens/continue.jpg" alt="Continue Watching row and category rows" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/profiles.jpg"><img src="assets/screens/profiles.jpg" alt="Who's watching profile picker" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
-      <h2>Pick up where you left off</h2>
-      <p>Continue Watching tracks exact progress across episodes and movies, alongside your configured Pan-Indian and global catalog rows.</p>
+      <h2>A profile for everyone</h2>
+      <p>Each person gets their own profile, watch history, addons, and appearance settings synced across devices.</p>
     </div>
   </article>
 
@@ -114,7 +131,7 @@
   </article>
 
   <article class="slide land flip" data-from="right">
-    <div class="phone land"><div class="shot" data-label="assets/screens/audio.jpg"><img src="assets/screens/audio.jpg" alt="Player with audio track list and audio delay control" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="phone land"><div class="shot" data-label="assets/screens/player.jpg"><img src="assets/screens/player.jpg" alt="NavPlay video player with audio, subtitle and speed controls" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
       <h2>A player with real controls</h2>
       <p>Media3/ExoPlayer and MPVKit with libass subtitles, audio track &amp; delay controls, brightness/volume gestures, and screen lock.</p>
@@ -122,7 +139,7 @@
   </article>
 
   <article class="slide" data-from="left">
-    <div class="phone"><div class="shot" data-label="assets/screens/downloads.jpg"><img src="assets/screens/downloads.jpg" alt="Downloads screen with progress, speed and time left" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="phone"><div class="shot" data-label="assets/screens/downloads.jpg"><img src="assets/screens/downloads.jpg" alt="Downloads screen with progress, speed and offline playback" loading="lazy" onerror="this.remove()"></div></div>
     <div class="slide-text">
       <h2>Download to watch offline</h2>
       <p>Dedicated Downloads manager right in the navigation bar with multi-connection speed, pause/resume, save folder settings, and external downloader redirect.</p>
@@ -137,6 +154,20 @@
     </div>
   </article>
 
+</section>
+
+<!-- QUICK DOWNLOAD CTA BANNER -->
+<section class="section">
+  <div class="glass cta-banner reveal">
+    <div>
+      <span class="tag">Latest Release • v1.1 (Beta)</span>
+      <h2>Ready to try NavPlay on Android?</h2>
+      <p class="muted">Install the signed Universal APK in seconds — no separate ABI split needed.</p>
+    </div>
+    <a class="btn primary btn-lg" href="https://github.com/ben10brevis/NavPlay/releases/download/v1.1/NavPlay-v1.1-beta-universal.apk" rel="noopener">
+      Download Universal APK (194.4 MB)
+    </a>
+  </div>
 </section>
 
 <!-- EXPLORE GRID -->
@@ -156,17 +187,18 @@
 <!-- SCREENSHOTS -->
 <section id="screenshots" class="section">
   <h2 class="section-title">Screenshots</h2>
-  <p class="section-sub">Click any screenshot to view it full-size.</p>
+  <p class="section-sub">Click any screenshot to inspect it full-size.</p>
   <div class="strip" tabindex="0" aria-label="Screenshot gallery">
     <img src="assets/screens/home.jpg" alt="NavPlay Home Screen" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/themes.jpg" alt="Choose Your Experience — 4 OTT Themes" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/downloads.jpg" alt="Downloads Manager" loading="lazy" onerror="this.remove()">
     <img src="assets/screens/profiles.jpg" alt="Profile Picker" loading="lazy" onerror="this.remove()">
     <img src="assets/screens/continue.jpg" alt="Continue Watching" loading="lazy" onerror="this.remove()">
     <img src="assets/screens/details.jpg" alt="Movie Details" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/downloads.jpg" alt="Downloads Manager" loading="lazy" onerror="this.remove()">
-    <img src="assets/screens/settings.jpg" alt="Settings & Themes" loading="lazy" onerror="this.remove()">
+    <img src="assets/screens/settings.jpg" alt="Settings &amp; Themes" loading="lazy" onerror="this.remove()">
     <img src="assets/screens/settings2.jpg" alt="Customization Settings" loading="lazy" onerror="this.remove()">
     <img class="wide" src="assets/screens/player.jpg" alt="Video Player Controls" loading="lazy" onerror="this.remove()">
-    <img class="wide" src="assets/screens/audio.jpg" alt="Audio & Subtitle Controls" loading="lazy" onerror="this.remove()">
+    <img class="wide" src="assets/screens/audio.jpg" alt="Audio &amp; Subtitle Controls" loading="lazy" onerror="this.remove()">
   </div>
 </section>
 
@@ -177,6 +209,12 @@
   <div class="chips" id="chips" role="tablist"></div>
   <div class="dl-list" id="dlList" aria-live="polite">
     <p class="muted">Loading downloads…</p>
+  </div>
+
+  <div class="install-steps reveal">
+    <div class="glass step"><span>1</span><h4>Download APK</h4><p>Tap <b>Download APK</b> above to get <code>NavPlay-v1.1-beta-universal.apk</code>.</p></div>
+    <div class="glass step"><span>2</span><h4>Install on Android</h4><p>Open the APK and allow installation from your browser or file manager.</p></div>
+    <div class="glass step"><span>3</span><h4>Pick a Theme &amp; Stream</h4><p>Choose your OTT theme in Settings → Themes and start watching.</p></div>
   </div>
 
   <div class="glass changelog reveal">
@@ -218,7 +256,9 @@
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Screenshot preview">
   <button class="lb-close" id="lbClose" aria-label="Close preview">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous screenshot">‹</button>
   <img id="lbImg" src="" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next screenshot">›</button>
   <p id="lbCaption"></p>
 </div>
 

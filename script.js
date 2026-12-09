@@ -15,6 +15,60 @@ links.addEventListener('click', e => {
   }
 });
 
+// NavPlay-style smooth cursor navigating light + per-card spotlight sheen
+const pointerGlow = document.getElementById('pointerGlow');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (pointerGlow && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+  let targetX = window.innerWidth * 0.5;
+  let targetY = window.innerHeight * 0.3;
+  let currentX = targetX;
+  let currentY = targetY;
+  let rafId = null;
+
+  const tick = () => {
+    currentX += (targetX - currentX) * 0.14;
+    currentY += (targetY - currentY) * 0.14;
+    pointerGlow.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+    if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  };
+
+  window.addEventListener('pointermove', e => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    pointerGlow.classList.add('active');
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    pointerGlow.classList.remove('active');
+  });
+
+  document.querySelectorAll('.glass').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    }, { passive: true });
+  });
+}
+
+// Scroll progress bar
+const scrollProgress = document.getElementById('scrollProgress');
+if (scrollProgress) {
+  const updateProgress = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    scrollProgress.style.width = `${pct.toFixed(2)}%`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+}
+
 // Slide-in on scroll
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => {
@@ -23,7 +77,7 @@ const io = new IntersectionObserver(entries => {
       io.unobserve(en.target);
     }
   });
-}, { threshold: 0.18 });
+}, { threshold: 0.16 });
 document.querySelectorAll('.slide, .reveal').forEach(el => io.observe(el));
 
 // Highlight current section in nav
@@ -38,20 +92,29 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 sections.forEach(s => s && spy.observe(s));
 
-// Screenshot Lightbox
+// Screenshot Lightbox with Next / Prev
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
 const lbCaption = document.getElementById('lbCaption');
 const lbClose = document.getElementById('lbClose');
+const lbPrev = document.getElementById('lbPrev');
+const lbNext = document.getElementById('lbNext');
+const galleryImgs = [...document.querySelectorAll('.strip img')];
+let currentIdx = 0;
 
-document.querySelectorAll('.strip img').forEach(img => {
-  img.addEventListener('click', () => {
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lbCaption.textContent = img.alt;
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-  });
+function showSlide(idx) {
+  if (!galleryImgs.length) return;
+  currentIdx = (idx + galleryImgs.length) % galleryImgs.length;
+  const img = galleryImgs[currentIdx];
+  lbImg.src = img.src;
+  lbImg.alt = img.alt;
+  lbCaption.textContent = `${img.alt} (${currentIdx + 1} / ${galleryImgs.length})`;
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
+
+galleryImgs.forEach((img, idx) => {
+  img.addEventListener('click', () => showSlide(idx));
 });
 
 function closeLightbox() {
@@ -60,11 +123,16 @@ function closeLightbox() {
   lbImg.src = '';
 }
 lbClose.addEventListener('click', closeLightbox);
+lbPrev.addEventListener('click', () => showSlide(currentIdx - 1));
+lbNext.addEventListener('click', () => showSlide(currentIdx + 1));
 lightbox.addEventListener('click', e => {
   if (e.target === lightbox) closeLightbox();
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') showSlide(currentIdx - 1);
+  if (e.key === 'ArrowRight') showSlide(currentIdx + 1);
 });
 
 // Downloads from downloads.json (with static fallback for file:// viewing)
