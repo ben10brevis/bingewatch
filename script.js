@@ -1,3 +1,7 @@
+// Vercel Web Analytics
+import { inject } from '@vercel/analytics';
+inject();
+
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
