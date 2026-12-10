@@ -103,15 +103,14 @@ main,.nav,.footer{position:relative;z-index:2}
 .hero-phone .phone{animation:rise 1s cubic-bezier(.2,.8,.2,1) both;position:relative;z-index:2}
 @keyframes rise{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
 
-/* PHONE FRAME + SCREENSHOT SLOT */
+/* PHONE FRAME + SCREENSHOT SLOT (auto-sizes to exact image aspect ratio, zero gap) */
 .phone{
-  width:min(280px,66vw);aspect-ratio:9/16;border-radius:34px;padding:9px;flex:none;
+  width:min(280px,66vw);border-radius:32px;padding:7px;flex:none;
   background:linear-gradient(160deg,#2d3458,#0b0e1c);
   box-shadow:0 0 0 1px rgba(255,255,255,.16),0 38px 80px rgba(0,0,0,.6),0 0 80px rgba(56,189,248,.16);
 }
-.shot{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#08090e;display:grid;place-items:center;text-align:center;padding:18px}
-.shot::before{content:"Add screenshot:\A" attr(data-label);white-space:pre;color:var(--muted);font-size:.8rem}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot{position:relative;width:100%;border-radius:25px;overflow:hidden;background:#08090e;display:block;padding:0}
+.shot img{display:block;width:100%;height:auto;object-fit:contain}
 
 /* LIQUID GLASS CARDS WITH POINTER SHEEN */
 .glass{
@@ -202,9 +201,9 @@ main,.nav,.footer{position:relative;z-index:2}
 .tip-card{display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
 .tip-card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.4)}
 .tip-card-wide{grid-column:1 / -1}
-.tip-media{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--glass-line);background:#05070e;aspect-ratio:9/16;max-height:380px;display:flex;align-items:center;justify-content:center}
-.tip-media.wide{aspect-ratio:16/9;max-height:360px}
-.tip-media img{width:100%;height:100%;object-fit:contain;display:block}
+.tip-media{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--glass-line);background:#05070e;width:100%}
+.tip-media.wide{max-width:760px;margin-inline:auto}
+.tip-media img{width:100%;height:auto;display:block}
 .tip-badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid rgba(56,189,248,.45);color:#38bdf8;font-size:.72rem;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(8px)}
 .tip-card h3{font-size:1.06rem}
 .tip-card p{color:var(--muted);font-size:.92rem}
@@ -232,8 +231,8 @@ main,.nav,.footer{position:relative;z-index:2}
 .footer-links{display:flex;gap:18px}
 
 /* LANDSCAPE PHONE */
-.phone.land{width:min(520px,88vw);aspect-ratio:16/9;border-radius:28px;padding:8px}
-.phone.land .shot{border-radius:23px}
+.phone.land{width:min(540px,88vw);border-radius:26px;padding:7px}
+.phone.land .shot{border-radius:20px}
 .slide.land{gap:5vw}
 .slide.land .slide-text{max-width:360px}
 
