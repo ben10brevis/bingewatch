@@ -141,20 +141,20 @@ const FALLBACK_DOWNLOADS = [
   {
     name: 'NavPlay Universal APK (Full)',
     group: 'Full',
-    version: 'v1.3',
-    size: '193.1 MB',
+    version: 'v1.4 (Stable)',
+    size: '194.4 MB',
     arch: 'arm64-v8a • armeabi-v7a • x86 • x86_64',
-    notes: 'Complete NavPlay build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS plugins, and all 4 OTT themes.',
-    link: 'https://github.com/ben10brevis/NavPlay/releases/download/v1.3/NavPlay-v1.3-universal.apk',
+    notes: 'Complete NavPlay Stable build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS plugins, and all 4 OTT themes.',
+    link: 'https://github.com/ben10brevis/NavPlay/releases/download/v1.4/NavPlay-v1.4-universal.apk',
   },
   {
     name: 'NavPlay Lite Universal APK',
     group: 'Lite',
-    version: 'v1.3',
-    size: '39.0 MB',
+    version: 'v1.4 (Stable)',
+    size: '44.0 MB',
     arch: 'arm64-v8a • armeabi-v7a',
-    notes: 'Lightweight universal APK (~39 MB) for low-end and storage-conscious devices. Keeps Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, in-app downloads, profiles, and all 4 OTT themes.',
-    link: 'https://github.com/ben10brevis/NavPlay/releases/download/v1.3/NavPlay-Lite-v1.3-universal.apk',
+    notes: 'Lightweight universal APK (~44 MB) for low-end and storage-conscious devices. Keeps Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, in-app downloads, profiles, and all 4 OTT themes.',
+    link: 'https://github.com/ben10brevis/NavPlay/releases/download/v1.4/NavPlay-Lite-v1.4-universal.apk',
   },
 ];
 
@@ -291,10 +291,10 @@ fetch('downloads.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     const next = (data.downloads && data.downloads.length) ? data.downloads : FALLBACK_DOWNLOADS;
-    applyItems(next, data.latestVersion || 'v1.3', data.releaseUrl);
+    applyItems(next, data.latestVersion || 'v1.4 (Stable)', data.releaseUrl);
   })
   .catch(() => {
-    applyItems(FALLBACK_DOWNLOADS, 'v1.3', 'https://github.com/ben10brevis/NavPlay/releases/tag/v1.3');
+    applyItems(FALLBACK_DOWNLOADS, 'v1.4 (Stable)', 'https://github.com/ben10brevis/NavPlay/releases/tag/v1.4');
   });
 
 // 2. Automated GitHub Releases fetcher — auto-updates Full & Lite links to the newest release
