@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "npx serve .",
-    "build": "echo 'Static HTML project - no build required'",
+    "build": "node -e \"const fs=require('fs');fs.rmSync('public',{recursive:true,force:true});fs.mkdirSync('public');for(const f of ['index.html','style.css','script.js','downloads.json','assets'])fs.cpSync(f,'public/'+f,{recursive:true});\"",
     "lint": "echo 'No linter configured yet'"
   },
   "keywords": [
