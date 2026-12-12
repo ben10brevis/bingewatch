@@ -138,6 +138,7 @@ document.addEventListener('keydown', e => {
 // Downloads from GitHub Releases API (with downloads.json & static fallback)
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/ben10brevis/NavPlay/releases?per_page=8';
 const GITHUB_LATEST_API = 'https://api.github.com/repos/ben10brevis/NavPlay/releases/latest';
+const RELEASE_CACHE_KEY = 'navplay_release_cache_v3';
 const FALLBACK_DOWNLOADS = [
   {
     name: 'NavPlay Universal APK (Full)',
@@ -226,53 +227,86 @@ function applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem
   }
 }
 
-function mapGithubReleaseToDownloads(release) {
-  const assets = (release.assets || []).filter(a => /\.(apk|exe|msi)$/i.test(a.name || '') && a.browser_download_url);
-  if (!assets.length) return null;
-  const tagLabel = release.name || release.tag_name || 'Latest';
-  const mapped = assets.map(asset => {
-    const nameLower = asset.name.toLowerCase();
-    const isTv = nameLower.includes('tv') && nameLower.endsWith('.apk');
-    const isLite = !isTv && nameLower.includes('lite') && nameLower.endsWith('.apk');
-    const isWin = nameLower.endsWith('.exe') || nameLower.endsWith('.msi');
-    if (isTv) {
-      return {
-        name: 'NavPlay TV Universal APK (Beta)',
-        group: 'TV',
-        version: tagLabel,
-        size: formatBytesMb(asset.size),
-        arch: 'Fire TV Stick • Android TV',
-        notes: 'D-pad optimized TV build with QR sign-in, Unique Account Code linking, and email login.',
-        link: asset.browser_download_url,
-        _sortOrder: 2,
-      };
+function mapGithubReleasesToDownloads(releases, primaryLatest) {
+  const orderedReleases = [];
+  if (primaryLatest && !primaryLatest.draft && Array.isArray(primaryLatest.assets)) {
+    orderedReleases.push(primaryLatest);
+  }
+  for (const r of releases || []) {
+    if (!r.draft && Array.isArray(r.assets) && !orderedReleases.some(x => x.id === r.id)) {
+      orderedReleases.push(r);
     }
-    if (isWin) {
-      return {
-        name: 'NavPlay Windows Installer (Beta)',
-        group: 'Windows',
-        version: tagLabel,
-        size: formatBytesMb(asset.size),
-        arch: 'Windows 10/11 x64 (.exe)',
-        notes: 'Native Compose Desktop installer with VLCJ playback, timeline seeking, and low-memory tuning.',
-        link: asset.browser_download_url,
-        _sortOrder: 3,
-      };
+  }
+  if (!orderedReleases.length) return null;
+
+  const latest = orderedReleases[0];
+  const latestLabel = latest.name || latest.tag_name || 'Latest';
+  const byGroup = new Map();
+
+  for (const rel of orderedReleases) {
+    const relLabel = rel.name || rel.tag_name || latestLabel;
+    for (const asset of rel.assets || []) {
+      if (!asset.browser_download_url) continue;
+      const nameLower = (asset.name || '').toLowerCase();
+      if (!/\.(apk|exe|msi)$/i.test(nameLower)) continue;
+      const isTv = nameLower.includes('tv') && nameLower.endsWith('.apk');
+      const isLite = !isTv && nameLower.includes('lite') && nameLower.endsWith('.apk');
+      const isWin = nameLower.endsWith('.exe') || nameLower.endsWith('.msi');
+
+      if (isTv && !byGroup.has('TV')) {
+        byGroup.set('TV', {
+          name: 'NavPlay TV Universal APK',
+          group: 'TV',
+          version: relLabel,
+          size: formatBytesMb(asset.size),
+          arch: 'Fire TV Stick • Android TV',
+          notes: 'D-pad optimized TV build with QR sign-in, Unique Account Code linking, and email login.',
+          link: asset.browser_download_url,
+          _sortOrder: 2,
+        });
+      } else if (isWin && !byGroup.has('Windows')) {
+        byGroup.set('Windows', {
+          name: 'NavPlay Windows Installer',
+          group: 'Windows',
+          version: relLabel,
+          size: formatBytesMb(asset.size),
+          arch: 'Windows 10/11 x64 (.exe)',
+          notes: 'Native Compose Desktop installer with VLCJ playback, timeline seeking, and low-memory tuning.',
+          link: asset.browser_download_url,
+          _sortOrder: 3,
+        });
+      } else if (isLite && !byGroup.has('Lite')) {
+        byGroup.set('Lite', {
+          name: 'NavPlay Lite Universal APK',
+          group: 'Lite',
+          version: relLabel,
+          size: formatBytesMb(asset.size),
+          arch: 'arm64-v8a • armeabi-v7a',
+          notes: 'Lightweight universal APK for low-end & storage-conscious devices. Keeps Media3 playback, QuickJS plugins, addons, downloads, profiles, and all 4 OTT themes.',
+          link: asset.browser_download_url,
+          _sortOrder: 1,
+        });
+      } else if (!isTv && !isWin && !isLite && !byGroup.has('Full')) {
+        byGroup.set('Full', {
+          name: 'NavPlay Universal APK (Full)',
+          group: 'Full',
+          version: relLabel,
+          size: formatBytesMb(asset.size),
+          arch: 'arm64-v8a • armeabi-v7a • x86 • x86_64',
+          notes: 'Complete NavPlay build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS + CloudStream (.cs3) plugins, and all 4 OTT themes.',
+          link: asset.browser_download_url,
+          _sortOrder: 0,
+        });
+      }
     }
-    return {
-      name: isLite ? 'NavPlay Lite Universal APK' : 'NavPlay Universal APK (Full)',
-      group: isLite ? 'Lite' : 'Full',
-      version: tagLabel,
-      size: formatBytesMb(asset.size),
-      arch: isLite ? 'arm64-v8a • armeabi-v7a' : 'arm64-v8a • armeabi-v7a • x86 • x86_64',
-      notes: isLite
-        ? 'Lightweight universal APK for low-end & storage-conscious devices. Keeps Media3 playback, QuickJS plugins, addons, downloads, profiles, and all 4 OTT themes.'
-        : 'Complete NavPlay build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS plugins, and all 4 OTT themes.',
-      link: asset.browser_download_url,
-      _sortOrder: isLite ? 1 : 0,
-    };
-  }).sort((a, b) => a._sortOrder - b._sortOrder);
-  return { versionLabel: tagLabel, releaseUrl: release.html_url, downloads: mapped };
+    if (byGroup.has('Full') && byGroup.has('Lite') && byGroup.has('TV') && byGroup.has('Windows')) {
+      break;
+    }
+  }
+
+  const mapped = Array.from(byGroup.values()).sort((a, b) => a._sortOrder - b._sortOrder);
+  if (!mapped.length) return null;
+  return { versionLabel: latestLabel, releaseUrl: latest.html_url, downloads: mapped };
 }
 
 function render(group) {
@@ -401,16 +435,30 @@ function setupChangelogs(releases) {
   });
 }
 
-// 1. Load static/local downloads.json first for instant display
-fetch('downloads.json', { cache: 'no-cache' })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => {
-    const next = (data.downloads && data.downloads.length) ? data.downloads : FALLBACK_DOWNLOADS;
-    applyItems(next, data.latestVersion || 'v1.5.3', data.releaseUrl);
-  })
-  .catch(() => {
-    applyItems(FALLBACK_DOWNLOADS, 'v1.5.3', 'https://github.com/ben10brevis/NavPlay/releases/tag/v1.5.3');
-  });
+// 1. Load cached release or static downloads.json first for instant display
+let loadedFromCache = false;
+try {
+  const cachedRaw = localStorage.getItem(RELEASE_CACHE_KEY);
+  if (cachedRaw) {
+    const cached = JSON.parse(cachedRaw);
+    if (cached?.downloads?.length) {
+      applyItems(cached.downloads, cached.versionLabel || 'v1.5.4', cached.releaseUrl);
+      loadedFromCache = true;
+    }
+  }
+} catch (_) {}
+
+if (!loadedFromCache) {
+  fetch('downloads.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      const next = (data.downloads && data.downloads.length) ? data.downloads : FALLBACK_DOWNLOADS;
+      applyItems(next, data.latestVersion || 'v1.5.4', data.releaseUrl);
+    })
+    .catch(() => {
+      applyItems(FALLBACK_DOWNLOADS, 'v1.5.4', 'https://github.com/ben10brevis/NavPlay/releases/latest');
+    });
+}
 
 // 2. Automated GitHub Releases fetcher — auto-updates Mobile, TV, Windows links & changelogs for every future version
 Promise.allSettled([
@@ -428,15 +476,17 @@ Promise.allSettled([
   } else if (latest) {
     setupChangelogs([latest]);
   }
-  if (!latest) return;
-  const parsed = mapGithubReleaseToDownloads(latest);
+  const parsed = mapGithubReleasesToDownloads(releases, latest);
   if (!parsed) return;
   applyItems(parsed.downloads, parsed.versionLabel, parsed.releaseUrl);
+  try {
+    localStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify(parsed));
+  } catch (_) {}
   if (syncStatus) {
     syncStatus.textContent = `Auto-synced with GitHub Releases (${parsed.versionLabel})`;
   }
 }).catch(() => {
   if (syncStatus) {
-    syncStatus.textContent = 'Showing cached release links (v1.5.3)';
+    syncStatus.textContent = 'Showing cached release links';
   }
 });

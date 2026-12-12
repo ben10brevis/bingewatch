@@ -1,38 +1,38 @@
 {
-  "latestVersion": "v1.5.3 (Stable)",
-  "releaseUrl": "https://github.com/ben10brevis/NavPlay/releases/tag/v1.5.3",
+  "latestVersion": "v1.5.4",
+  "releaseUrl": "https://github.com/ben10brevis/NavPlay/releases/tag/v1.5.4",
   "downloads": [
     {
       "name": "NavPlay Universal APK (Full)",
       "group": "Full",
-      "version": "v1.5.3 (Stable)",
-      "size": "194.6 MB",
+      "version": "v1.5.4",
+      "size": "198.0 MB",
       "arch": "arm64-v8a • armeabi-v7a • x86 • x86_64",
-      "notes": "Complete NavPlay Stable build with ColorOS 17 blur/drag physics, automatic source fallback, TV QR linking, Media3 + MPVKit, Audio Sync, Usenet, and all 4 OTT themes.",
-      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.3/NavPlay-v1.5.3-universal.apk"
+      "notes": "Complete NavPlay build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS + CloudStream (.cs3) plugins, and all 4 OTT themes.",
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.4/NavPlay-v1.5.4-universal.apk"
     },
     {
       "name": "NavPlay Lite Universal APK",
       "group": "Lite",
-      "version": "v1.5.3 (Stable)",
-      "size": "44.2 MB",
+      "version": "v1.5.4",
+      "size": "42.1 MB",
       "arch": "arm64-v8a • armeabi-v7a",
-      "notes": "Lightweight universal APK (~44 MB) for low-end and storage-conscious devices. Keeps Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, downloads, profiles, and all 4 OTT themes.",
-      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.3/NavPlay-v1.5.3-lite.apk"
+      "notes": "Lightweight universal APK for low-end and storage-conscious devices. Keeps Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, downloads, profiles, and all 4 OTT themes.",
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.4/NavPlay-v1.5.4-lite.apk"
     },
     {
-      "name": "NavPlay TV Universal APK (Beta)",
+      "name": "NavPlay TV Universal APK",
       "group": "TV",
-      "version": "v1.5.3 (Beta)",
-      "size": "204.1 MB",
+      "version": "v1.5.3",
+      "size": "204.0 MB",
       "arch": "Fire TV Stick • Android TV",
       "notes": "D-pad optimized TV build with QR code sign-in, Unique Account Code linking, and email login.",
       "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.3/NavPlayTV-v1.5.3-universal.apk"
     },
     {
-      "name": "NavPlay Windows Installer (Beta)",
+      "name": "NavPlay Windows Installer",
       "group": "Windows",
-      "version": "v1.5.3 (Beta)",
+      "version": "v1.5.3",
       "size": "135.5 MB",
       "arch": "Windows 10/11 x64 (.exe)",
       "notes": "Native Compose Desktop installer with VLCJ playback, timeline seeking, multi-language tracks, and low-memory tuning.",
