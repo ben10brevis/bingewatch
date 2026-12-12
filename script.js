@@ -168,7 +168,7 @@ function formatBytesMb(bytes) {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
 }
 
-function applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem) {
+function applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem, tvItem, winItem) {
   if (versionLabel) {
     document.querySelectorAll('[data-release-badge]').forEach(el => { el.textContent = versionLabel; });
     document.querySelectorAll('[data-release-tag]').forEach(el => { el.textContent = 'Latest Release • ' + versionLabel; });
@@ -189,20 +189,57 @@ function applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem
       document.querySelectorAll('[data-dl-lite-size]').forEach(el => { el.textContent = '(' + liteItem.size + ')'; });
     }
   }
+  if (tvItem && tvItem.link) {
+    document.querySelectorAll('[data-dl-tv]').forEach(el => { el.href = tvItem.link; });
+    if (tvItem.size) {
+      document.querySelectorAll('[data-dl-tv-size]').forEach(el => { el.textContent = '(' + tvItem.size + ')'; });
+    }
+  }
+  if (winItem && winItem.link) {
+    document.querySelectorAll('[data-dl-win]').forEach(el => { el.href = winItem.link; });
+    if (winItem.size) {
+      document.querySelectorAll('[data-dl-win-size]').forEach(el => { el.textContent = '(' + winItem.size + ')'; });
+    }
+  }
   const heroPill = document.querySelector('[data-hero-pill]');
   if (heroPill && versionLabel) {
-    const fullSz = fullItem?.size || '194.4 MB';
-    const liteSz = liteItem?.size || '44.0 MB';
-    heroPill.textContent = `NavPlay ${versionLabel} • Full (${fullSz}) & Lite (${liteSz})`;
+    heroPill.textContent = `NavPlay ${versionLabel} • Mobile, TV (Beta) & Windows (Beta)`;
   }
 }
 
 function mapGithubReleaseToDownloads(release) {
-  const apkAssets = (release.assets || []).filter(a => /\.apk$/i.test(a.name || '') && a.browser_download_url);
-  if (!apkAssets.length) return null;
+  const assets = (release.assets || []).filter(a => /\.(apk|exe|msi)$/i.test(a.name || '') && a.browser_download_url);
+  if (!assets.length) return null;
   const tagLabel = release.name || release.tag_name || 'Latest';
-  const mapped = apkAssets.map(asset => {
-    const isLite = /lite/i.test(asset.name);
+  const mapped = assets.map(asset => {
+    const nameLower = asset.name.toLowerCase();
+    const isTv = nameLower.includes('tv') && nameLower.endsWith('.apk');
+    const isLite = !isTv && nameLower.includes('lite') && nameLower.endsWith('.apk');
+    const isWin = nameLower.endsWith('.exe') || nameLower.endsWith('.msi');
+    if (isTv) {
+      return {
+        name: 'NavPlay TV Universal APK (Beta)',
+        group: 'TV',
+        version: tagLabel,
+        size: formatBytesMb(asset.size),
+        arch: 'Fire TV Stick • Android TV',
+        notes: 'D-pad optimized TV build with QR sign-in, Unique Account Code linking, and email login.',
+        link: asset.browser_download_url,
+        _sortOrder: 2,
+      };
+    }
+    if (isWin) {
+      return {
+        name: 'NavPlay Windows Installer (Beta)',
+        group: 'Windows',
+        version: tagLabel,
+        size: formatBytesMb(asset.size),
+        arch: 'Windows 10/11 x64 (.exe)',
+        notes: 'Native Compose Desktop installer with VLCJ playback, timeline seeking, and low-memory tuning.',
+        link: asset.browser_download_url,
+        _sortOrder: 3,
+      };
+    }
     return {
       name: isLite ? 'NavPlay Lite Universal APK' : 'NavPlay Universal APK (Full)',
       group: isLite ? 'Lite' : 'Full',
@@ -281,9 +318,68 @@ function applyItems(nextItems, versionLabel, releaseUrl) {
   items = nextItems;
   const fullItem = items.find(i => i.group === 'Full') || items[0];
   const liteItem = items.find(i => i.group === 'Lite');
-  applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem);
+  const tvItem = items.find(i => i.group === 'TV');
+  const winItem = items.find(i => i.group === 'Windows');
+  applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem, tvItem, winItem);
   buildChips();
   render('All');
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderMarkdownLite(md) {
+  const lines = (md || '').split(/\r?\n/);
+  let html = '';
+  let inList = false;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      if (inList) { html += '</ul>'; inList = false; }
+      continue;
+    }
+    const fmt = escapeHtml(line)
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+    if (/^#{1,4}\s+/.test(line)) {
+      if (inList) { html += '</ul>'; inList = false; }
+      html += `<h4>${fmt.replace(/^#{1,4}\s+/, '')}</h4>`;
+    } else if (/^[-*]\s+/.test(line)) {
+      if (!inList) { html += '<ul>'; inList = true; }
+      html += `<li>${fmt.replace(/^[-*]\s+/, '')}</li>`;
+    } else {
+      if (inList) { html += '</ul>'; inList = false; }
+      html += `<p>${fmt}</p>`;
+    }
+  }
+  if (inList) html += '</ul>';
+  return html || '<p class="muted">No release notes provided.</p>';
+}
+
+function setupChangelogs(releases) {
+  const tabsEl = document.getElementById('changelogTabs');
+  const bodyEl = document.getElementById('changelogBody');
+  if (!tabsEl || !bodyEl || !releases.length) return;
+  const showRelease = (rel, activeBtn) => {
+    tabsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-selected', c === activeBtn));
+    document.querySelectorAll('[data-release-heading]').forEach(el => {
+      el.textContent = `Release Notes — ${rel.name || rel.tag_name}`;
+    });
+    document.querySelectorAll('[data-release-link]').forEach(el => { el.href = rel.html_url; });
+    bodyEl.innerHTML = renderMarkdownLite(rel.body);
+  };
+  tabsEl.innerHTML = '';
+  releases.forEach((rel, idx) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = rel.tag_name;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', idx === 0);
+    b.addEventListener('click', () => showRelease(rel, b));
+    tabsEl.append(b);
+    if (idx === 0) showRelease(rel, b);
+  });
 }
 
 // 1. Load static/local downloads.json first for instant display
@@ -291,19 +387,21 @@ fetch('downloads.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     const next = (data.downloads && data.downloads.length) ? data.downloads : FALLBACK_DOWNLOADS;
-    applyItems(next, data.latestVersion || 'v1.4 (Stable)', data.releaseUrl);
+    applyItems(next, data.latestVersion || 'v1.5.3', data.releaseUrl);
   })
   .catch(() => {
-    applyItems(FALLBACK_DOWNLOADS, 'v1.4 (Stable)', 'https://github.com/ben10brevis/NavPlay/releases/tag/v1.4');
+    applyItems(FALLBACK_DOWNLOADS, 'v1.5.3', 'https://github.com/ben10brevis/NavPlay/releases/tag/v1.5.3');
   });
 
-// 2. Automated GitHub Releases fetcher — auto-updates Full & Lite links to the newest release
+// 2. Automated GitHub Releases fetcher — auto-updates Mobile, TV, Windows links & changelogs
 fetch(GITHUB_RELEASES_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(releases => {
     if (!Array.isArray(releases)) return;
-    const latest = releases.find(r => !r.draft && Array.isArray(r.assets) && r.assets.some(a => /\.apk$/i.test(a.name || '')));
-    if (!latest) return;
+    const published = releases.filter(r => !r.draft && Array.isArray(r.assets) && r.assets.length);
+    if (!published.length) return;
+    setupChangelogs(published);
+    const latest = published.find(r => r.assets.some(a => /\.(apk|exe|msi)$/i.test(a.name || ''))) || published[0];
     const parsed = mapGithubReleaseToDownloads(latest);
     if (!parsed) return;
     applyItems(parsed.downloads, parsed.versionLabel, parsed.releaseUrl);
@@ -313,6 +411,6 @@ fetch(GITHUB_RELEASES_API, { headers: { Accept: 'application/vnd.github+json' },
   })
   .catch(() => {
     if (syncStatus) {
-      syncStatus.textContent = 'Showing cached release links (v1.2 Beta)';
+      syncStatus.textContent = 'Showing cached release links (v1.5.3)';
     }
   });

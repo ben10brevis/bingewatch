@@ -236,6 +236,19 @@ main,.nav,.footer{position:relative;z-index:2}
 .slide.land{gap:5vw}
 .slide.land .slide-text{max-width:360px}
 
+/* DEVICES */
+.devices-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.device-card{display:flex;flex-direction:column;gap:12px}
+.device-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.device-head h3{display:flex;align-items:center;gap:8px;margin:0}
+.badge-beta{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#38BDF8;border:1px solid rgba(56,189,248,.35)}
+.badge-live{font-size:.75rem;font-weight:600;color:var(--muted)}
+.device-meta{font-size:.82rem;color:var(--muted)}
+.device-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.changelog-tabs{margin-bottom:14px}
+.changelog-body h2,.changelog-body h3,.changelog-body h4{margin:14px 0 6px;font-size:1rem;color:#fff}
+.changelog-body p{margin:6px 0;color:var(--muted)}
+
 /* MOBILE */
 @media (max-width:860px){
   .menu-btn{display:block}
