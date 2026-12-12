@@ -136,7 +136,8 @@ document.addEventListener('keydown', e => {
 });
 
 // Downloads from GitHub Releases API (with downloads.json & static fallback)
-const GITHUB_RELEASES_API = 'https://api.github.com/repos/ben10brevis/NavPlay/releases?per_page=5';
+const GITHUB_RELEASES_API = 'https://api.github.com/repos/ben10brevis/NavPlay/releases?per_page=8';
+const GITHUB_LATEST_API = 'https://api.github.com/repos/ben10brevis/NavPlay/releases/latest';
 const FALLBACK_DOWNLOADS = [
   {
     name: 'NavPlay Universal APK (Full)',
@@ -302,7 +303,7 @@ function render(group) {
     }
     const a = document.createElement('a');
     a.className = 'btn primary';
-    a.textContent = i.link ? `Download ${i.group} APK` : 'Coming soon';
+    a.textContent = i.link ? (i.group === 'Windows' ? 'Download .exe' : (i.group === 'TV' ? 'Download TV APK' : `Download ${i.group} APK`)) : 'Coming soon';
     if (i.link) {
       a.href = i.link;
       a.rel = 'noopener';
@@ -411,24 +412,31 @@ fetch('downloads.json', { cache: 'no-cache' })
     applyItems(FALLBACK_DOWNLOADS, 'v1.5.3', 'https://github.com/ben10brevis/NavPlay/releases/tag/v1.5.3');
   });
 
-// 2. Automated GitHub Releases fetcher — auto-updates Mobile, TV, Windows links & changelogs
-fetch(GITHUB_RELEASES_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(releases => {
-    if (!Array.isArray(releases)) return;
-    const published = releases.filter(r => !r.draft && Array.isArray(r.assets) && r.assets.length);
-    if (!published.length) return;
-    setupChangelogs(published);
-    const latest = published.find(r => r.assets.some(a => /\.(apk|exe|msi)$/i.test(a.name || ''))) || published[0];
-    const parsed = mapGithubReleaseToDownloads(latest);
-    if (!parsed) return;
-    applyItems(parsed.downloads, parsed.versionLabel, parsed.releaseUrl);
-    if (syncStatus) {
-      syncStatus.textContent = `Auto-synced with GitHub Releases (${parsed.versionLabel})`;
-    }
-  })
-  .catch(() => {
-    if (syncStatus) {
-      syncStatus.textContent = 'Showing cached release links (v1.5.3)';
-    }
-  });
+// 2. Automated GitHub Releases fetcher — auto-updates Mobile, TV, Windows links & changelogs for every future version
+Promise.allSettled([
+  fetch(GITHUB_LATEST_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+  fetch(GITHUB_RELEASES_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+]).then(([latestRes, listRes]) => {
+  const releases = Array.isArray(listRes.value)
+    ? listRes.value.filter(r => !r.draft && Array.isArray(r.assets) && r.assets.length)
+    : [];
+  const latest = (latestRes.value && !latestRes.value.draft && Array.isArray(latestRes.value.assets) && latestRes.value.assets.length)
+    ? latestRes.value
+    : (releases.find(r => r.assets.some(a => /\.(apk|exe|msi)$/i.test(a.name || ''))) || releases[0]);
+  if (releases.length) {
+    setupChangelogs(releases);
+  } else if (latest) {
+    setupChangelogs([latest]);
+  }
+  if (!latest) return;
+  const parsed = mapGithubReleaseToDownloads(latest);
+  if (!parsed) return;
+  applyItems(parsed.downloads, parsed.versionLabel, parsed.releaseUrl);
+  if (syncStatus) {
+    syncStatus.textContent = `Auto-synced with GitHub Releases (${parsed.versionLabel})`;
+  }
+}).catch(() => {
+  if (syncStatus) {
+    syncStatus.textContent = 'Showing cached release links (v1.5.3)';
+  }
+});
