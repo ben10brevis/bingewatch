@@ -127,18 +127,6 @@ main,.nav,.footer{position:relative;z-index:2}
 .glass:hover::after{opacity:1}
 .glass:hover{border-color:rgba(56,189,248,.34);box-shadow:0 16px 40px rgba(0,0,0,.35)}
 
-/* THEMES SHOWCASE */
-.themes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.theme-card{display:flex;flex-direction:column;gap:12px}
-.theme-card:hover{transform:translateY(-4px)}
-.theme-more{border-style:dashed;border-color:rgba(56,189,248,.4)}
-.theme-swatch{height:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.04em;border:1px solid rgba(255,255,255,.1)}
-.sw-navplay{background:linear-gradient(135deg,#08090e 20%,#24153d 100%);color:#38bdf8}
-.sw-netflix{background:linear-gradient(135deg,#000000 30%,#380609 100%);color:#e50914}
-.sw-prime{background:linear-gradient(135deg,#0f171e 30%,#08344a 100%);color:#00a8e1;font-style:italic;text-transform:lowercase}
-.sw-hotstar{background:linear-gradient(135deg,#0f1014 25%,#1492ff 75%,#eb0066 100%);color:#ffffff}
-.sw-more{background:linear-gradient(135deg,rgba(157,78,221,.22),rgba(56,189,248,.22));color:#f1f4ff;border-style:dashed;border-color:rgba(56,189,248,.45)}
-
 /* CTA BANNER */
 .cta-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(56,189,248,.1),rgba(157,78,221,.1));border-color:rgba(56,189,248,.28)}
 .cta-banner h2{font-size:clamp(1.4rem,3vw,2rem);margin:8px 0 4px}
