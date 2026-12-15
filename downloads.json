@@ -1,42 +1,42 @@
 {
-  "latestVersion": "NavPlay v1.5.5",
-  "releaseUrl": "https://github.com/ben10brevis/NavPlay/releases/tag/v1.5.5",
+  "latestVersion": "NavPlay v1.5.6",
+  "releaseUrl": "https://github.com/ben10brevis/NavPlay/releases/tag/v1.5.6",
   "downloads": [
     {
       "name": "NavPlay Universal APK (Full)",
       "group": "Full",
-      "version": "NavPlay v1.5.5",
+      "version": "NavPlay v1.5.6",
       "size": "198.7 MB",
       "arch": "arm64-v8a • armeabi-v7a • x86 • x86_64",
       "notes": "Complete NavPlay build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS + CloudStream (.cs3) plugins, and all 4 OTT themes.",
-      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.5/NavPlay-v1.5.5-universal.apk"
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.6/NavPlay-v1.5.6-universal.apk"
     },
     {
       "name": "NavPlay Lite Universal APK",
       "group": "Lite",
-      "version": "NavPlay v1.5.5",
-      "size": "42.8 MB",
+      "version": "NavPlay v1.5.6",
+      "size": "42.7 MB",
       "arch": "arm64-v8a • armeabi-v7a",
       "notes": "Lightweight universal APK for low-end and storage-conscious devices. Keeps Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, downloads, profiles, and all 4 OTT themes.",
-      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.5/NavPlay-v1.5.5-lite.apk"
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.6/NavPlay-v1.5.6-lite.apk"
     },
     {
       "name": "NavPlay TV Universal APK",
       "group": "TV",
-      "version": "NavPlay v1.5.5",
+      "version": "NavPlay v1.5.6",
       "size": "204.0 MB",
       "arch": "Fire TV Stick • Android TV",
       "notes": "D-pad optimized TV build with QR code sign-in, Unique Account Code linking, and email login.",
-      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.5/NavPlayTV-v1.5.5-universal.apk"
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.6/NavPlayTV-v1.5.6-universal.apk"
     },
     {
       "name": "NavPlay Windows Installer",
       "group": "Windows",
-      "version": "NavPlay v1.5.5",
-      "size": "136.7 MB",
+      "version": "NavPlay v1.5.6",
+      "size": "136.6 MB",
       "arch": "Windows 10/11 x64 (.exe)",
       "notes": "Native Compose Desktop installer with VLCJ playback, timeline seeking, multi-language tracks, and low-memory tuning.",
-      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.5/NavPlay-v1.5.5-windows-x64.exe"
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v1.5.6/NavPlay-v1.5.6-windows-x64.exe"
     }
   ]
 }
