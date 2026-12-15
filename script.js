@@ -146,7 +146,7 @@ const FALLBACK_DOWNLOADS = [
     version: 'v1.5.3 (Stable)',
     size: '194.6 MB',
     arch: 'arm64-v8a • armeabi-v7a • x86 • x86_64',
-    notes: 'Complete NavPlay Stable build with ColorOS 17 blur/drag physics, automatic source fallback, TV QR linking, Media3 + MPVKit, Audio Sync, Usenet, and all 4 OTT themes.',
+    notes: 'Complete NavPlay Stable build with ColorOS 17 blur/drag physics, automatic source fallback, TV QR linking, Media3 + MPVKit, Audio Sync, Usenet, and a complete addon and plugin ecosystem.',
     link: 'https://github.com/ben10brevis/NavPlay/releases/download/v1.5.3/NavPlay-v1.5.3-universal.apk',
   },
   {
@@ -155,7 +155,7 @@ const FALLBACK_DOWNLOADS = [
     version: 'v1.5.3 (Stable)',
     size: '44.2 MB',
     arch: 'arm64-v8a • armeabi-v7a',
-    notes: 'Lightweight universal APK (~44 MB) for low-end and storage-conscious devices. Keeps Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, downloads, profiles, and all 4 OTT themes.',
+    notes: 'Lightweight universal APK (~44 MB) for low-end and storage-conscious devices. Keeps Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, downloads, profiles, and a complete addon and plugin ecosystem.',
     link: 'https://github.com/ben10brevis/NavPlay/releases/download/v1.5.3/NavPlay-v1.5.3-lite.apk',
   },
   {
@@ -282,7 +282,7 @@ function mapGithubReleasesToDownloads(releases, primaryLatest) {
           version: relLabel,
           size: formatBytesMb(asset.size),
           arch: 'arm64-v8a • armeabi-v7a',
-          notes: 'Lightweight universal APK for low-end & storage-conscious devices. Keeps Media3 playback, QuickJS plugins, addons, downloads, profiles, and all 4 OTT themes.',
+          notes: 'Lightweight universal APK for low-end & storage-conscious devices. Keeps Media3 playback, QuickJS plugins, addons, downloads, profiles, and a complete addon and plugin ecosystem.',
           link: asset.browser_download_url,
           _sortOrder: 1,
         });
@@ -293,7 +293,7 @@ function mapGithubReleasesToDownloads(releases, primaryLatest) {
           version: relLabel,
           size: formatBytesMb(asset.size),
           arch: 'arm64-v8a • armeabi-v7a • x86 • x86_64',
-          notes: 'Complete NavPlay build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS + CloudStream (.cs3) plugins, and all 4 OTT themes.',
+          notes: 'Complete NavPlay build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS + CloudStream (.cs3) plugins, and a complete addon and plugin ecosystem.',
           link: asset.browser_download_url,
           _sortOrder: 0,
         });
