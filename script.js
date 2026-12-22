@@ -138,7 +138,7 @@ document.addEventListener('keydown', e => {
 // Downloads from GitHub Releases API (with downloads.json & static fallback)
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/ben10brevis/NavPlay/releases?per_page=8';
 const GITHUB_LATEST_API = 'https://api.github.com/repos/ben10brevis/NavPlay/releases/latest';
-const RELEASE_CACHE_KEY = 'navplay_release_cache_v3';
+const RELEASE_CACHE_KEY = 'navplay_release_cache_v4';
 const FALLBACK_DOWNLOADS = [
   {
     name: 'NavPlay Universal APK (Full)',
@@ -188,7 +188,7 @@ function formatBytesMb(bytes) {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
 }
 
-function applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem, tvItem, winItem) {
+function applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem, navItem, tvItem, winItem) {
   if (versionLabel) {
     document.querySelectorAll('[data-release-badge]').forEach(el => { el.textContent = versionLabel; });
     document.querySelectorAll('[data-release-tag]').forEach(el => { el.textContent = 'Latest Release • ' + versionLabel; });
@@ -207,6 +207,12 @@ function applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem
     document.querySelectorAll('[data-dl-lite]').forEach(el => { el.href = liteItem.link; });
     if (liteItem.size) {
       document.querySelectorAll('[data-dl-lite-size]').forEach(el => { el.textContent = '(' + liteItem.size + ')'; });
+    }
+  }
+  if (navItem && navItem.link) {
+    document.querySelectorAll('[data-dl-nav]').forEach(el => { el.href = navItem.link; });
+    if (navItem.size) {
+      document.querySelectorAll('[data-dl-nav-size]').forEach(el => { el.textContent = '(' + navItem.size + ')'; });
     }
   }
   if (tvItem && tvItem.link) {
@@ -250,7 +256,8 @@ function mapGithubReleasesToDownloads(releases, primaryLatest) {
       const nameLower = (asset.name || '').toLowerCase();
       if (!/\.(apk|exe|msi)$/i.test(nameLower)) continue;
       const isTv = nameLower.includes('tv') && nameLower.endsWith('.apk');
-      const isLite = !isTv && nameLower.includes('lite') && nameLower.endsWith('.apk');
+      const isNav = !isTv && nameLower.includes('navtune') && nameLower.endsWith('.apk');
+      const isLite = !isTv && !isNav && nameLower.includes('lite') && nameLower.endsWith('.apk');
       const isWin = nameLower.endsWith('.exe') || nameLower.endsWith('.msi');
 
       if (isTv && !byGroup.has('TV')) {
@@ -262,7 +269,7 @@ function mapGithubReleasesToDownloads(releases, primaryLatest) {
           arch: 'Fire TV Stick • Android TV',
           notes: 'D-pad optimized TV build with QR sign-in, Unique Account Code linking, and email login.',
           link: asset.browser_download_url,
-          _sortOrder: 2,
+          _sortOrder: 3,
         });
       } else if (isWin && !byGroup.has('Windows')) {
         byGroup.set('Windows', {
@@ -273,7 +280,18 @@ function mapGithubReleasesToDownloads(releases, primaryLatest) {
           arch: 'Windows 10/11 x64 (.exe)',
           notes: 'Native Compose Desktop installer with VLCJ playback, timeline seeking, and low-memory tuning.',
           link: asset.browser_download_url,
-          _sortOrder: 3,
+          _sortOrder: 4,
+        });
+      } else if (isNav && !byGroup.has('Nav')) {
+        byGroup.set('Nav', {
+          name: 'Nav (NavPlay + NavTune) APK',
+          group: 'Nav',
+          version: relLabel,
+          size: formatBytesMb(asset.size),
+          arch: nameLower.includes('arm64') ? 'arm64-v8a' : 'arm64-v8a • armeabi-v7a',
+          notes: 'Unified NavPlay + NavTune music experience in one app (com.nav.app — installs alongside NavPlay).',
+          link: asset.browser_download_url,
+          _sortOrder: 2,
         });
       } else if (isLite && !byGroup.has('Lite')) {
         byGroup.set('Lite', {
@@ -286,7 +304,7 @@ function mapGithubReleasesToDownloads(releases, primaryLatest) {
           link: asset.browser_download_url,
           _sortOrder: 1,
         });
-      } else if (!isTv && !isWin && !isLite && !byGroup.has('Full')) {
+      } else if (!isTv && !isWin && !isNav && !isLite && !byGroup.has('Full')) {
         byGroup.set('Full', {
           name: 'NavPlay Universal APK (Full)',
           group: 'Full',
@@ -299,7 +317,7 @@ function mapGithubReleasesToDownloads(releases, primaryLatest) {
         });
       }
     }
-    if (byGroup.has('Full') && byGroup.has('Lite') && byGroup.has('TV') && byGroup.has('Windows')) {
+    if (byGroup.has('Full') && byGroup.has('Lite') && byGroup.has('Nav') && byGroup.has('TV') && byGroup.has('Windows')) {
       break;
     }
   }
@@ -371,9 +389,10 @@ function applyItems(nextItems, versionLabel, releaseUrl) {
   items = nextItems;
   const fullItem = items.find(i => i.group === 'Full') || items[0];
   const liteItem = items.find(i => i.group === 'Lite');
+  const navItem = items.find(i => i.group === 'Nav');
   const tvItem = items.find(i => i.group === 'TV');
   const winItem = items.find(i => i.group === 'Windows');
-  applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem, tvItem, winItem);
+  applyReleaseMetadataToPage(versionLabel, releaseUrl, fullItem, liteItem, navItem, tvItem, winItem);
   buildChips();
   render('All');
 }
