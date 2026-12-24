@@ -1,24 +1,24 @@
 {
-  "latestVersion": "NavPlay v2.1.5.8",
-  "releaseUrl": "https://github.com/ben10brevis/NavPlay/releases/tag/v2.1.5.8",
+  "latestVersion": "NavPlay v2.1.5.9",
+  "releaseUrl": "https://github.com/ben10brevis/NavPlay/releases/tag/v2.1.5.9",
   "downloads": [
     {
       "name": "NavPlay Universal APK (Full)",
       "group": "Full",
-      "version": "NavPlay v2.1.5.8",
-      "size": "155.8 MB",
+      "version": "NavPlay v2.1.5.9",
+      "size": "113.4 MB",
       "arch": "arm64-v8a • armeabi-v7a • x86 • x86_64",
       "notes": "Complete NavPlay build including Media3 + MPVKit, Audio Sync, Usenet, TorrServer, P2P, QuickJS + CloudStream (.cs3) plugins, and all 4 OTT themes.",
-      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v2.1.5.8/NavPlay-v2.1.5.8-universal.apk"
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v2.1.5.9/NavPlay-v2.1.5.9-universal.apk"
     },
     {
       "name": "NavPlay Lite Universal APK",
       "group": "Lite",
-      "version": "NavPlay v2.1.5.8",
-      "size": "85.1 MB",
+      "version": "NavPlay v2.1.5.9",
+      "size": "109.7 MB",
       "arch": "arm64-v8a • armeabi-v7a",
       "notes": "Lightweight universal APK for low-end and storage-conscious devices. Keeps Media3 playback, QuickJS plugins, Stremio/CNCVerse addons, downloads, profiles, and all 4 OTT themes.",
-      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v2.1.5.8/NavPlay-v2.1.5.8-lite.apk"
+      "link": "https://github.com/ben10brevis/NavPlay/releases/download/v2.1.5.9/NavPlay-v2.1.5.9-lite.apk"
     }
   ]
 }
